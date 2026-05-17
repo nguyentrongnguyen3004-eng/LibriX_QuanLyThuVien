@@ -1,0 +1,187 @@
+﻿@model QLTHUVIEN.Models.CartViewModel
+@{
+    ViewBag.Title = "Giỏ hàng";
+    Layout = "~/Views/Shared/_Layout.cshtml"; 
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+
+<script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                colors: {
+                    primary: "#059669", 
+                    "primary-dark": "#047857", 
+                },
+                fontFamily: {
+                    sans: ["Inter", "sans-serif"],
+                }
+            }
+        }
+    }
+</script>
+
+<main class="container mx-auto px-4 py-10 max-w-5xl font-sans text-slate-800">
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="bg-emerald-50 text-emerald-700 px-4 py-3 rounded-lg mb-6 border border-emerald-200 flex items-center gap-2 shadow-sm">
+            <span class="material-icons-outlined text-xl">check_circle</span>
+            <span>@TempData["Success"]</span>
+        </div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="bg-red-50 text-red-700 px-4 py-3 rounded-lg mb-6 border border-red-200 flex items-center gap-2 shadow-sm">
+            <span class="material-icons-outlined text-xl">error_outline</span>
+            <span>@TempData["Error"]</span>
+        </div>
+    }
+
+    @if (Model.Items == null || !Model.Items.Any())
+    {
+        <div class="text-center py-24 bg-white rounded-2xl shadow-sm border border-slate-200">
+            <div class="w-20 h-20 bg-slate-50 rounded-full flex items-center justify-center mx-auto mb-4">
+                <span class="material-icons-outlined text-4xl text-slate-300">shopping_cart</span>
+            </div>
+            <h2 class="text-xl font-bold text-slate-800 mb-2">Giỏ hàng của bạn đang trống</h2>
+            <p class="text-slate-500 mb-8">Hãy dạo một vòng và chọn những cuốn sách yêu thích nhé!</p>
+            <a href="@Url.Action("Store", "Books")" class="bg-primary hover:bg-primary-dark text-white px-6 py-2.5 rounded-lg font-medium transition-colors shadow-sm inline-flex items-center gap-2">
+                <span class="material-icons-outlined text-sm">storefront</span>
+                Khám phá cửa hàng
+            </a>
+        </div>
+    }
+    else
+    {
+        <div class="flex items-center justify-between mb-6">
+            <h1 class="text-2xl font-bold text-slate-800">Giỏ Hàng Của Bạn</h1>
+            <span class="text-sm text-slate-500">@Model.Items.Count sản phẩm</span>
+        </div>
+
+        <form method="post" action="@Url.Action("Checkout", "Cart")">
+            @Html.AntiForgeryToken()
+
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+
+                <div class="p-4 bg-slate-50 border-b border-slate-200 flex items-center gap-4">
+                    <input type="checkbox" id="selectAll" checked onchange="toggleAll(this)"
+                           class="w-5 h-5 text-primary rounded border-slate-300 focus:ring-primary cursor-pointer" />
+                    <label for="selectAll" class="font-semibold text-slate-700 cursor-pointer select-none text-sm">
+                        Chọn tất cả sản phẩm
+                    </label>
+                </div>
+
+                <div class="divide-y divide-slate-100">
+                    @foreach (var item in Model.Items)
+                    {
+                        bool isSale = (item.Type == "Sale" || item.Type == "BUY");
+                        var itemTotal = isSale ? (item.Price ?? 0) * item.Quantity : 0;
+
+                        <div class="p-4 sm:p-6 flex flex-col sm:flex-row gap-4 sm:items-center hover:bg-slate-50/50 transition-colors group">
+
+                            <input type="checkbox"
+                                   class="itemCheckbox w-5 h-5 text-primary rounded border-slate-300 focus:ring-primary cursor-pointer mt-1 sm:mt-0"
+                                   name="selectedItems"
+                                   value="@item.BookId"
+                                   data-price="@itemTotal"
+                                   checked
+                                   onchange="updateTotal()" />
+
+                            <div class="relative shrink-0">
+                                <img src="/Content/Images/@item.CoverUrl"
+                                     class="w-20 h-28 object-cover rounded-lg border border-slate-200 shadow-sm"
+                                     alt="@item.Title"
+                                     onerror="this.src='https://via.placeholder.com/150'" />
+                                <span class="absolute -top-2 -left-2 text-[10px] font-bold px-2 py-0.5 rounded shadow-sm text-white uppercase tracking-wide
+                                      @(isSale ? "bg-blue-600" : "bg-emerald-600")">
+                                    @(isSale ? "MUA" : "MƯỢN")
+                                </span>
+                            </div>
+
+                            <div class="flex-1 min-w-0">
+                                <h3 class="font-bold text-slate-800 text-lg leading-tight truncate mb-1">
+                                    <a href="@Url.Action("Detail", "Books", new { id = item.BookId })" class="hover:text-primary transition-colors">
+                                        @item.Title
+                                    </a>
+                                </h3>
+                                <p class="text-sm text-slate-500">Tác giả: @item.Author</p>
+                            </div>
+
+                            <div class="text-right sm:text-right flex flex-row sm:flex-col justify-between items-center sm:items-end w-full sm:w-auto mt-2 sm:mt-0">
+                                <div>
+                                    <p class="text-sm text-slate-400 mb-0.5">Thành tiền:</p>
+                                    <p class="font-bold text-slate-900 text-lg">
+                                        @(isSale ? string.Format("{0:N0}đ", itemTotal) : "Miễn phí")
+                                    </p>
+                                </div>
+                                <div class="text-sm text-slate-500 mt-1 sm:mt-2 bg-slate-100 px-2 py-1 rounded inline-block">
+                                    SL: <span class="font-bold text-slate-800">@item.Quantity</span>
+                                </div>
+                            </div>
+
+                            <a href="@Url.Action("Remove", "Cart", new { bookId = item.BookId, type = item.Type })"
+                               class="text-slate-400 hover:text-red-500 hover:bg-red-50 p-2 rounded-full transition-all sm:ml-4 self-end sm:self-center"
+                               title="Xóa khỏi giỏ"
+                               onclick="return confirm('Bạn có chắc muốn xóa cuốn sách này khỏi giỏ hàng?');">
+                                <span class="material-icons-outlined text-2xl">delete</span>
+                            </a>
+
+                        </div>
+                    }
+                </div>
+
+                <div class="p-6 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row justify-between items-center gap-6 sticky bottom-0 z-10">
+                    <div>
+                        <p class="text-sm text-slate-500 mb-1">Tổng thanh toán dự kiến:</p>
+                        <p class="text-3xl font-bold text-primary tracking-tight">
+                            <span id="totalPrice">0</span>đ
+                        </p>
+                    </div>
+
+                    <button type="submit"
+                            class="bg-slate-900 hover:bg-slate-800 text-white px-8 py-3.5 rounded-xl font-bold shadow-lg shadow-slate-200 flex items-center gap-3 transform active:scale-95 transition-all w-full sm:w-auto justify-center">
+                        <span>Thực hiện giao dịch</span>
+                        <span class="material-icons-outlined text-sm">arrow_forward</span>
+                    </button>
+                </div>
+
+            </div>
+        </form>
+    }
+</main>
+
+<script>
+    function updateTotal() {
+        let total = 0;
+        document.querySelectorAll(".itemCheckbox:checked").forEach(cb => {
+            let price = parseFloat(cb.getAttribute("data-price")) || 0;
+            total += price;
+        });
+        document.getElementById("totalPrice").innerText = total.toLocaleString("vi-VN");
+    }
+
+    function toggleAll(source) {
+        document.querySelectorAll(".itemCheckbox").forEach(cb => {
+            cb.checked = source.checked;
+        });
+        updateTotal();
+    }
+
+    // Logic checkbox con điều khiển checkbox tổng
+    document.querySelectorAll(".itemCheckbox").forEach(cb => {
+        cb.addEventListener('change', function () {
+            let allChecked = document.querySelectorAll(".itemCheckbox:checked").length === document.querySelectorAll(".itemCheckbox").length;
+            document.getElementById("selectAll").checked = allChecked;
+            updateTotal();
+        });
+    });
+
+    // Chạy khi tải trang
+    document.addEventListener("DOMContentLoaded", function () {
+        updateTotal();
+    });
+</script>

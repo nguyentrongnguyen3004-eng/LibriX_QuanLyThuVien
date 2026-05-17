@@ -1,0 +1,10 @@
+﻿public ActionResult Delete(int id)
+{
+    var item = db.DigitalResources.Find(id);
+    if (item == null) return HttpNotFound();
+
+    db.DigitalResources.Remove(item);
+    db.SaveChanges();
+    return RedirectToAction("Index");
+}
+

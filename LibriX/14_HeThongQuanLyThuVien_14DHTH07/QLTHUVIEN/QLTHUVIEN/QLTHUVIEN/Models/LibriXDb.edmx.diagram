@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="f0a2503bac714e2d811481f6e1448863" Name="Diagram1" ZoomLevel="86">
+        <EntityTypeShape EntityType="LibriXDbModel.Announcements" Width="1.5" PointX="0.75" PointY="1.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="LibriXDbModel.Books" Width="1.5" PointX="3.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="LibriXDbModel.DigitalResources" Width="1.5" PointX="5.75" PointY="1.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="LibriXDbModel.Documents" Width="1.5" PointX="5.75" PointY="4.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="LibriXDbModel.Notifications" Width="1.5" PointX="3" PointY="5.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="LibriXDbModel.Reservations" Width="1.5" PointX="3" PointY="9.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="LibriXDbModel.Reviews" Width="1.5" PointX="6" PointY="7.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="LibriXDbModel.TransactionItems" Width="1.5" PointX="5.25" PointY="15.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="LibriXDbModel.Transactions" Width="1.5" PointX="3" PointY="15.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="LibriXDbModel.Users" Width="1.5" PointX="0.75" PointY="6.125" IsExpanded="true" />
+        <AssociationConnector Association="LibriXDbModel.FK_Reservations_Books" ManuallyRouted="false" />
+        <AssociationConnector Association="LibriXDbModel.FK_Reviews_Books" ManuallyRouted="false" />
+        <AssociationConnector Association="LibriXDbModel.FK_TransactionItems_Books" ManuallyRouted="false" />
+        <AssociationConnector Association="LibriXDbModel.FK_Notifications_Users" ManuallyRouted="false" />
+        <AssociationConnector Association="LibriXDbModel.FK_Reservations_Users" ManuallyRouted="false" />
+        <AssociationConnector Association="LibriXDbModel.FK_Reviews_Users" ManuallyRouted="false" />
+        <AssociationConnector Association="LibriXDbModel.FK_TransactionItems_Transactions" ManuallyRouted="false" />
+        <AssociationConnector Association="LibriXDbModel.FK_Transactions_Users" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="LibriXDbModel.Favorites" Width="1.5" PointX="8" PointY="4.125" />
+        <AssociationConnector Association="LibriXDbModel.FK__Favorites__BookI__5DCAEF64" />
+        <AssociationConnector Association="LibriXDbModel.FK__Favorites__UserI__5CD6CB2B" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

@@ -1,0 +1,254 @@
+﻿@model QLTHUVIEN.Models.BookDetailViewModel
+@{
+    ViewBag.Title = Model.Title;
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round|Material+Icons+Outlined" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+
+<div class="max-w-6xl mx-auto space-y-8 py-8 font-sans text-slate-800">
+
+    <a href="@Url.Action("Store", "Books")" class="inline-flex items-center gap-2 text-slate-500 hover:text-emerald-600 transition-colors font-medium">
+        <span class="material-icons-round text-lg">arrow_back</span> Quay lại cửa hàng
+    </a>
+
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8 grid grid-cols-1 md:grid-cols-12 gap-8">
+
+        <div class="md:col-span-5 lg:col-span-4 relative group">
+            <div class="rounded-xl overflow-hidden shadow-lg border border-slate-100 bg-gray-100">
+                <img src="/Content/Images/@Model.CoverUrl" class="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-500"
+                     alt="@Model.Title" onerror="this.src='https://via.placeholder.com/400x600'" />
+            </div>
+
+            <div class="absolute top-4 left-4">
+                <span class="px-3 py-1 rounded-full text-xs font-bold text-white shadow-sm uppercase tracking-wide
+                      @(Model.SaleStock > 0 ? "bg-blue-600" : "bg-emerald-600")">
+                    @(Model.SaleStock > 0 ? "Sách Bán" : "Sách Mượn")
+                </span>
+            </div>
+        </div>
+
+        <div class="md:col-span-7 lg:col-span-8 flex flex-col gap-5">
+            <div>
+                <span class="inline-block px-3 py-1 text-xs font-bold rounded-full mb-3
+                      @(Model.SaleStock > 0 ? "bg-blue-50 text-blue-700" : "bg-emerald-50 text-emerald-700")">
+                    @Model.Category
+                </span>
+                <h1 class="text-3xl md:text-4xl font-bold text-slate-900 leading-tight mb-2">@Model.Title</h1>
+                <p class="text-lg text-slate-500 font-medium">Tác giả: <span class="text-slate-800">@Model.Author</span></p>
+            </div>
+
+            <div class="text-2xl font-bold">
+                @if (Model.SaleStock > 0)
+                {
+                    <span class="text-blue-600">@Model.Price.ToString("N0") đ</span>
+                }
+                else
+                {
+                    <span class="text-emerald-600">Miễn phí</span>
+                }
+            </div>
+
+            <div class="prose prose-slate max-w-none text-slate-600 leading-relaxed">
+                @Model.Description
+            </div>
+
+            @if (!Model.IsAdmin)
+            {
+                <div class="mt-auto pt-6 border-t border-slate-100">
+                    @if (Model.SaleStock > 0 || Model.BorrowStock > 0)
+                    {
+                        <form method="post" action="@Url.Action("AddToCart","Books")" class="flex items-center gap-4">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@Model.Id" />
+                            <input type="hidden" name="quantity" value="1" id="cart-quantity" />
+
+                            <div class="flex items-center border border-slate-300 rounded-lg bg-white h-12">
+                                <button type="button" class="w-10 h-full flex items-center justify-center text-slate-500 hover:text-emerald-600 hover:bg-slate-50 rounded-l-lg transition-colors" onclick="decreaseQty(this)">
+                                    <span class="material-icons-round text-base">remove</span>
+                                </button>
+                                <span class="w-10 text-center font-bold text-slate-800" data-max="@((Model.SaleStock > 0 ? Model.SaleStock : Model.BorrowStock))">1</span>
+                                <button type="button" class="w-10 h-full flex items-center justify-center text-slate-500 hover:text-emerald-600 hover:bg-slate-50 rounded-r-lg transition-colors" onclick="increaseQty(this)">
+                                    <span class="material-icons-round text-base">add</span>
+                                </button>
+                            </div>
+
+                            <button type="submit" class="h-12 px-8 rounded-lg font-bold text-white shadow-lg shadow-emerald-100 flex items-center gap-2 transform active:scale-95 transition-all
+                                    @(Model.SaleStock > 0 ? "bg-blue-600 hover:bg-blue-700" : "bg-emerald-600 hover:bg-emerald-700")">
+                                <span class="material-icons-round">
+                                    @(Model.SaleStock > 0 ? "shopping_cart" : "menu_book")
+                                </span>
+                                @(Model.SaleStock > 0 ? "Mua Ngay" : "Mượn Sách")
+                            </button>
+                        </form>
+                    }
+                    else
+                    {
+                        <div class="inline-flex items-center gap-2 px-4 py-2 bg-red-50 text-red-600 rounded-lg font-medium">
+                            <span class="material-icons-round">remove_shopping_cart</span>
+                            Sản phẩm tạm hết hàng
+                        </div>
+                    }
+                </div>
+            }
+            else
+            {
+                <div class="mt-auto pt-4">
+                    <div class="inline-flex items-center gap-2 px-4 py-3 bg-slate-100 text-slate-600 rounded-lg text-sm font-medium w-full">
+                        <span class="material-icons-round text-slate-400">admin_panel_settings</span>
+                        Bạn đang xem dưới quyền Quản trị viên (Chế độ chỉ xem)
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-8">
+
+        <div>
+            <h3 class="text-xl font-bold text-slate-800 mb-4 flex items-center gap-2">
+                Đánh giá từ cộng đồng
+                <span class="bg-slate-100 text-slate-600 text-xs px-2 py-1 rounded-full">@Model.Reviews.Count</span>
+            </h3>
+
+            <div class="space-y-4 max-h-[500px] overflow-y-auto pr-2 custom-scrollbar">
+                @if (!Model.Reviews.Any())
+                {
+                    <div class="text-center py-10 bg-slate-50 rounded-xl border border-dashed border-slate-200">
+                        <span class="material-icons-outlined text-4xl text-slate-300 mb-2">rate_review</span>
+                        <p class="text-slate-500 text-sm">Chưa có đánh giá nào. Hãy là người đầu tiên!</p>
+                    </div>
+                }
+                else
+                {
+                    foreach (var r in Model.Reviews)
+                    {
+                        <div class="bg-white p-4 rounded-xl border border-slate-100 shadow-sm">
+                            <div class="flex items-start gap-3 mb-2">
+                                <img src="/Content/Images/@r.UserAvatar" class="w-8 h-8 rounded-full" />
+
+                                <div class="flex-1">
+                                    <div class="flex justify-between items-start">
+                                        <h4 class="font-bold text-slate-800 text-sm">@r.UserName</h4>
+                                        <span class="text-xs text-slate-400">@((r.Date?.ToString("dd/MM/yyyy")) ?? "")</span>
+                                    </div>
+                                    <div class="flex text-yellow-400 text-[14px] my-0.5">
+                                        @for (int i = 1; i <= 5; i++)
+                                        {
+                                            <span class="material-icons-round">@(i <= (r.Rating??0) ? "star" : "star_border")</span>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-slate-600 text-sm pl-[52px]">@r.Comment</p>
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+
+        <div>
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm sticky top-24">
+                <h3 class="text-lg font-bold text-slate-800 mb-4">Viết đánh giá của bạn</h3>
+
+                @if (Session["UserId"] == null)
+                {
+                    <div class="bg-blue-50 text-blue-700 p-4 rounded-lg text-sm flex items-center gap-2">
+                        <span class="material-icons-round text-base">info</span>
+                        Vui lòng <a href="@Url.Action("Login","Account")" class="font-bold underline hover:text-blue-800">đăng nhập</a> để đánh giá.
+                    </div>
+                }
+                else
+                {
+                    <form method="post" action="@Url.Action("AddReview","Books")" class="space-y-4">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="bookId" value="@Model.Id" />
+                        <input type="hidden" name="rating" id="rating-value" value="5" />
+
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Đánh giá của bạn</label>
+                            <div class="flex gap-1" id="star-rating">
+                                @for (int i = 1; i <= 5; i++)
+                                {
+                                    <button type="button" class="text-gray-300 hover:text-yellow-400 transition-colors transform hover:scale-110 focus:outline-none" data-value="@i">
+                                        <span class="material-icons-round text-3xl">star</span>
+                                    </button>
+                                }
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Nhận xét</label>
+                            <textarea name="comment" rows="4" class="w-full px-4 py-3 rounded-lg border border-slate-200 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all text-sm resize-none" placeholder="Chia sẻ cảm nghĩ của bạn về cuốn sách này..." required></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 rounded-lg transition-colors flex items-center justify-center gap-2">
+                            <span>Gửi đánh giá</span>
+                            <span class="material-icons-round text-sm">send</span>
+                        </button>
+                    </form>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Logic tăng giảm số lượng
+    function decreaseQty(btn) {
+        const span = btn.nextElementSibling;
+        const input = document.getElementById("cart-quantity");
+        let val = parseInt(span.innerText);
+        if (val > 1) {
+            span.innerText = val - 1;
+            input.value = val - 1;
+        }
+    }
+
+    function increaseQty(btn) {
+        const span = btn.previousElementSibling;
+        const input = document.getElementById("cart-quantity");
+        const max = parseInt(span.dataset.max);
+        let val = parseInt(span.innerText);
+        if (val < max) {
+            span.innerText = val + 1;
+            input.value = val + 1;
+        }
+    }
+
+    // Logic chọn sao đánh giá
+    const stars = document.querySelectorAll("#star-rating button");
+    const ratingInput = document.getElementById("rating-value");
+
+    // Mặc định 5 sao
+    updateStarsUI(5);
+
+    stars.forEach((star, index) => {
+        star.addEventListener("click", () => {
+            const rating = index + 1;
+            ratingInput.value = rating;
+            updateStarsUI(rating);
+        });
+
+        star.addEventListener("mouseenter", () => {
+            updateStarsUI(index + 1);
+        });
+
+        star.addEventListener("mouseleave", () => {
+            updateStarsUI(parseInt(ratingInput.value));
+        });
+    });
+
+    function updateStarsUI(rating) {
+        stars.forEach((star, idx) => {
+            if (idx < rating) {
+                star.classList.remove("text-gray-300");
+                star.classList.add("text-yellow-400");
+            } else {
+                star.classList.remove("text-yellow-400");
+                star.classList.add("text-gray-300");
+            }
+        });
+    }
+</script>

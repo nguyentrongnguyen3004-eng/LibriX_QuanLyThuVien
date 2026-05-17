@@ -1,0 +1,168 @@
+﻿@model IEnumerable<QLTHUVIEN.Models.DigitalResources>
+@{
+    ViewBag.Title = "Tài Nguyên Số";
+}
+
+<link href="https://fonts.googleapis.com" rel="preconnect" />
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<script>
+    tailwind.config = {
+        darkMode: "class",
+        theme: {
+            extend: {
+                colors: {
+                    primary: "#059669",
+                    "background-light": "#F9FAFB",
+                    "background-dark": "#111827",
+                    "card-light": "#FFFFFF",
+                    "card-dark": "#1F2937",
+                },
+                fontFamily: {
+                    display: ["Inter", "sans-serif"],
+                    body: ["Inter", "sans-serif"],
+                },
+                borderRadius: {
+                    DEFAULT: "0.5rem",
+                },
+            },
+        },
+    };
+</script>
+
+<div class="space-y-8 animate-in fade-in duration-500">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 pb-6">
+        <div>
+            <h1 class="text-3xl font-bold text-slate-800 mb-2">Tài Nguyên Số</h1>
+            <p class="text-slate-600">Truy cập hàng triệu tài liệu điện tử, tạp chí và cơ sở dữ liệu khoa học.</p>
+        </div>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="text-center p-8 text-slate-500">Chưa có tài nguyên nào.</div>
+    }
+    else
+    {
+        <div id="resourceList" class="grid gap-4">
+            @foreach (var resource in Model)
+            {
+                <div class="resource-item bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4 hover:shadow-md transition-shadow">
+                    <div class="flex items-start gap-4">
+                        <div class="p-3 rounded-lg @(resource.Type == "Database" ? "bg-blue-50 text-blue-600" : resource.Type == "E-Book" ? "bg-purple-50 text-purple-600" : resource.Type == "Journal" ? "bg-orange-50 text-orange-600" : "bg-slate-100 text-slate-600")">
+                            @if (resource.Type == "Database")
+                            {<i class="lucide-database"></i> }
+                            else if (resource.Type == "E-Book")
+                            { <i class="lucide-book"></i> }
+                            else if (resource.Type == "Journal")
+                            { <i class="lucide-file-text"></i> }
+                            else
+                            { <i class="lucide-search"></i>}
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+                                @resource.Title
+                                <span class="text-xs px-2 py-0.5 rounded border @(resource.Access=="Premium"?"bg-amber-50 text-amber-700 border-amber-200":"bg-green-50 text-green-700 border-green-200")">
+                                    @(resource.Access=="Premium"?"Thành viên":"Miễn phí")
+                                </span>
+                            </h3>
+                            <p class="text-slate-500 text-sm">@resource.Type • Cập nhật hàng ngày</p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-2">
+                        <a href="@resource.Url" class="text-emerald-600 font-medium hover:underline">Truy cập</a>
+                    </div>
+                </div>
+            }
+        </div>
+
+    }
+    <div class="mt-6 px-4 py-3 border-t border-slate-200 flex items-center justify-between">
+        <p id="pageInfo" class="text-sm text-slate-500"></p>
+        <div id="pagination" class="inline-flex rounded-md shadow-sm"></div>
+    </div>
+</div>
+
+<script>
+    const items = Array.from(document.querySelectorAll('.resource-item'));
+    const rowsPerPage = 4;
+    let currentPage = 1;
+
+    function createBtn(text, action) {
+        const btn = document.createElement('button');
+        btn.innerText = text;
+        btn.className =
+            'px-3 py-2 min-w-[36px] flex items-center justify-center ' +
+            'border border-gray-300 dark:border-gray-600 ' +
+            'bg-white dark:bg-gray-800 ' +
+            'text-gray-600 dark:text-gray-300 ' +
+            'hover:bg-primary hover:text-white ' +
+            'rounded-lg shadow-sm transition-all duration-200';
+
+        btn.onclick = action;
+        return btn;
+    }
+
+    function renderPagination(totalPages) {
+        const pagination = document.getElementById('pagination');
+        pagination.innerHTML = '';
+
+        pagination.appendChild(createBtn('<<', () => { currentPage = 1; renderPage(); }));
+        pagination.appendChild(createBtn('◀', () => {
+            if (currentPage > 1) currentPage--;
+            renderPage();
+        }));
+
+        for (let i = 1; i <= totalPages; i++) {
+            const btn = document.createElement('button');
+            btn.innerText = i;
+            btn.dataset.page = i;
+            btn.className = 'page-btn px-3 py-2 border border-slate-300 bg-white';
+            btn.onclick = () => {
+                currentPage = i;
+                renderPage();
+            };
+            pagination.appendChild(btn);
+        }
+
+        pagination.appendChild(createBtn('▶', () => {
+            if (currentPage < totalPages) currentPage++;
+            renderPage();
+        }));
+        pagination.appendChild(createBtn('>>', () => {
+            currentPage = totalPages;
+            renderPage();
+        }));
+    }
+
+    function renderPage() {
+        const start = (currentPage - 1) * rowsPerPage;
+        const end = start + rowsPerPage;
+
+        items.forEach((item, index) => {
+            item.style.display = index >= start && index < end ? '' : 'none';
+        });
+
+        const totalPages = Math.ceil(items.length / rowsPerPage);
+        document.getElementById('pageInfo').innerText =
+            `Trang ${currentPage}/${totalPages} — Hiển thị ${start + 1}–${Math.min(end, items.length)} trong ${items.length} tài nguyên`;
+
+        document.querySelectorAll('.page-btn').forEach(btn => {
+            btn.classList.remove('bg-primary', 'text-white');
+            btn.classList.add('bg-white');
+        });
+
+        const activeBtn = document.querySelector(`.page-btn[data-page="${currentPage}"]`);
+        if (activeBtn) {
+            activeBtn.classList.add('bg-primary', 'text-white');
+        }
+    }
+
+    const totalPages = Math.ceil(items.length / rowsPerPage);
+    renderPagination(totalPages);
+    renderPage();
+</script>
+

@@ -1,0 +1,22 @@
+﻿@model QLTHUVIEN.Models.Documents
+@{
+    ViewBag.Title = "Xóa văn bản";
+}
+
+<h1 class="text-2xl font-bold mb-4 text-red-600">Xóa văn bản</h1>
+
+<div class="bg-white border rounded-xl p-6 shadow-sm">
+    <p>Bạn có chắc chắn muốn xóa tài liệu <strong>@Model.Title</strong> không?</p>
+
+    @using (Html.BeginForm("Delete", "Documents", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(m => m.Id)
+
+        <div class="flex gap-2 mt-4">
+            <button type="submit" class="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700 transition">Xóa</button>
+            <a href="@Url.Action("Index")" class="bg-slate-300 text-slate-800 px-4 py-2 rounded hover:bg-slate-400 transition">Hủy</a>
+        </div>
+    }
+</div>
+

@@ -1,0 +1,253 @@
+﻿@model QLTHUVIEN.Models.ViewModels.AdminViewModel
+@{
+    ViewBag.Title = "Quản Trị Hệ Thống";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+
+<div class="bg-gray-50 min-h-screen p-6 font-sans relative">
+
+    <div class="flex flex-col md:flex-row justify-between items-center mb-8 gap-4">
+        <div>
+            <h1 class="text-2xl font-bold text-gray-800">Quản Trị Hệ Thống</h1>
+            <p class="text-sm text-gray-500 mt-1">Xin chào Admin, quản lý hiệu quả hoạt động thư viện.</p>
+        </div>
+        <div class="bg-white p-1 rounded-lg shadow-sm border border-gray-200 flex text-sm font-medium overflow-x-auto">
+            <button onclick="switchTab('borrow')" id="btn-borrow" class="tab-btn px-4 py-2 bg-gray-900 text-white rounded-md shadow-sm transition-all">Mượn/Trả</button>
+            <button onclick="switchTab('orders')" id="btn-orders" class="tab-btn px-4 py-2 text-gray-600 hover:bg-gray-50 rounded-md transition-all">Đơn hàng</button>
+            <button onclick="switchTab('books')" id="btn-books" class="tab-btn px-4 py-2 text-gray-600 hover:bg-gray-50 rounded-md transition-all">Kho sách</button>
+            <button onclick="switchTab('users')" id="btn-users" class="tab-btn px-4 py-2 text-gray-600 hover:bg-gray-50 rounded-md transition-all">Độc giả</button>
+            <button onclick="switchTab('documents')" id="btn-documents" class="tab-btn px-4 py-2 text-gray-600 hover:bg-gray-50 rounded-md transition-all">Văn bản - biểu mẫu</button>
+            <button onclick="switchTab('DigitalResources')" id="btn-DigitalResources" class="tab-btn px-4 py-2 text-gray-600 hover:bg-gray-50 rounded-md transition-all">Tài nguyên số</button>
+            <button onclick="switchTab('stats')" id="btn-stats" class="tab-btn px-4 py-2 text-gray-600 hover:bg-gray-50 rounded-md transition-all">Thống kê</button>
+        </div>
+    </div>
+
+    <div id="tab-borrow" class="tab-content bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden min-h-[500px]">
+        <div class="px-6 py-4 border-b border-gray-100 flex justify-between items-center bg-white">
+            <h2 class="text-base font-bold text-gray-800">Danh Sách Mượn Trả</h2>
+            <div class="relative"><span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-400"><span class="material-icons-outlined text-lg">search</span></span><input type="text" placeholder="Tìm kiếm..." class="pl-9 pr-4 py-1.5 border border-gray-200 rounded-lg text-sm outline-none w-64"></div>
+        </div>
+        <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+                <thead class="bg-gray-50/50 text-gray-500 text-xs uppercase font-bold border-b border-gray-100">
+                    <tr><th class="px-6 py-4">Mã đơn</th><th class="px-6 py-4">Độc giả</th><th class="px-6 py-4">Sách mượn</th><th class="px-6 py-4">Ngày tạo</th><th class="px-6 py-4">Trạng thái</th><th class="px-6 py-4 text-right">Thao tác</th></tr>
+                </thead>
+                <tbody class="divide-y divide-gray-100">
+                    @foreach (var item in Model.Transactions.Where(t => !t.TransactionItems.Any(i => i.Type == "Sale" || i.Type == "BUY")))
+                    {
+                        <tr class="hover:bg-gray-50 transition-colors">
+                            <td class="px-6 py-4 text-sm font-bold text-gray-700">#@item.Id</td>
+                            <td class="px-6 py-4"><div class="text-sm font-medium">@item.UserName</div><div class="text-xs text-gray-500">ID: @item.UserId</div></td>
+                            <td class="px-6 py-4">
+                                <div class="space-y-1">
+                                    @foreach (var d in item.TransactionItems)
+                                    {<div class="text-sm text-gray-700 flex items-center gap-2"><span class="material-icons-outlined text-gray-400 text-base">book</span><span class="truncate max-w-[200px]" title="@(d.Books?.Title)">@(d.Books?.Title ?? "Sách đã xóa")</span></div>}
+                                </div>
+                            </td>
+                            <td class="px-6 py-4 text-sm text-gray-600">@(item.Date.HasValue ? item.Date.Value.ToString("dd/MM/yyyy HH:mm") : "-")</td>
+                            <td class="px-6 py-4">
+                                @if (item.Status == "Pending")
+                                {<span class="bg-yellow-100 text-yellow-800 px-2.5 py-0.5 rounded-full text-xs font-bold">Chờ duyệt</span>}
+                                else if (item.Status == "Borrowed")
+                                {<span class="bg-blue-100 text-blue-800 px-2.5 py-0.5 rounded-full text-xs font-bold">Đang mượn</span>}
+                                else
+                                {<span class="bg-green-100 text-green-800 px-2.5 py-0.5 rounded-full text-xs font-bold">Hoàn tất</span>}
+                            </td>
+                            <td class="px-6 py-4 text-right flex justify-end gap-2">
+                                @if (item.Status == "Pending")
+                                {
+                                    using (Html.BeginForm("ApproveBorrow", "Admin", FormMethod.Post))
+                                    {<input type="hidden" name="transactionId" value="@item.Id" /><button class="text-blue-600 border border-blue-200 px-3 py-1 rounded text-xs font-bold hover:bg-blue-50">Duyệt</button>}
+                                }
+                                else if (item.Status == "Borrowed")
+                                {
+                                    using (Html.BeginForm("ReturnBook", "Admin", FormMethod.Post))
+                                    {<input type="hidden" name="transactionId" value="@item.Id" /><button class="text-green-600 border border-green-200 px-3 py-1 rounded text-xs font-bold hover:bg-green-50">Trả sách</button>}
+                                }
+                                @using (Html.BeginForm("DeleteTransaction", "Admin", FormMethod.Post, new { onsubmit = "return confirm('Xóa?')" }))
+                                {<input type="hidden" name="id" value="@item.Id" /><button class="text-red-400 hover:text-red-600 ml-2"><span class="material-icons-outlined">delete</span></button>}
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="tab-orders" class="tab-content hidden bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden min-h-[500px]">
+        <div class="px-6 py-4 border-b border-gray-100 flex justify-between items-center bg-white">
+            <h2 class="text-base font-bold text-gray-800">Quản Lý Đơn Hàng (Sách Bán)</h2>
+            <div class="relative"><span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-400"><span class="material-icons-outlined text-lg">search</span></span><input type="text" placeholder="Tìm mã đơn, người mua..." class="pl-9 pr-4 py-1.5 border border-gray-200 rounded-lg text-sm outline-none w-64"></div>
+        </div>
+        <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+                <thead class="bg-gray-50/50 text-gray-500 text-xs uppercase font-bold border-b border-gray-100">
+                    <tr><th class="px-6 py-4">Mã đơn</th><th class="px-6 py-4">Người mua</th><th class="px-6 py-4">Chi tiết đơn hàng</th><th class="px-6 py-4">Tổng tiền</th><th class="px-6 py-4">Trạng thái</th><th class="px-6 py-4 text-right">Hành động</th></tr>
+                </thead>
+                <tbody class="divide-y divide-gray-100">
+                    @foreach (var order in Model.BuyOrders)
+                    {
+                        <tr class="hover:bg-gray-50 transition-colors">
+                            <td class="px-6 py-4 text-sm font-bold text-gray-700">#@order.TransactionId</td>
+                            <td class="px-6 py-4"><div class="text-sm font-medium text-gray-900">@order.UserName</div><div class="text-xs text-gray-500">@order.OrderDate.Value.ToString("dd/MM/yyyy")</div></td>
+                            <td class="px-6 py-4">
+                                <div class="space-y-1">
+                                    @foreach (var item in order.Items)
+                                    {
+                                        <div class="flex items-center gap-2 text-sm text-gray-600">
+                                            <span class="w-1.5 h-1.5 bg-gray-400 rounded-full"></span>
+                                            <span class="truncate max-w-[200px]" title="@(item.Books?.Title)">@(item.Books?.Title)</span>
+                                            <span class="text-xs text-gray-400 font-bold">x@(item.Quantity)</span>
+                                        </div>
+                                    }
+                                </div>
+                            </td>
+                            <td class="px-6 py-4 text-sm font-bold text-emerald-600">@order.TotalAmount.ToString("N0")đ</td>
+                            <td class="px-6 py-4">
+                                @if (order.Status == "Pending")
+                                {<span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-xs font-bold border border-yellow-200">Chờ xử lý</span>}
+                                else if (order.Status == "Processing")
+                                {<span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-xs font-bold border border-blue-200">Đang giao</span>}
+                                else if (order.Status == "Completed")
+                                {<span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-bold border border-green-200">Hoàn tất</span>}
+                                else if (order.Status == "Cancelled")
+                                {<span class="bg-red-100 text-red-800 px-3 py-1 rounded-full text-xs font-bold border border-red-200">Đã hủy</span>}
+                                else
+                                {<span class="bg-gray-100 text-gray-800 px-3 py-1 rounded-full text-xs font-bold">@order.Status</span>}
+                            </td>
+                            <td class="px-6 py-4 text-right">
+                                @if (order.Status == "Pending" || order.Status == "Processing")
+                                {
+                                    using (Html.BeginForm("UpdateOrderStatus", "Admin", FormMethod.Post, new { @class = "inline-block" }))
+                                    {
+                                        <input type="hidden" name="id" value="@order.TransactionId" />
+                                        <div class="relative inline-block text-left">
+                                            <select name="status" onchange="this.form.submit()"
+                                                    class="block w-32 pl-3 pr-8 py-1.5 text-xs font-medium text-gray-700 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 cursor-pointer">
+                                                <option value="Pending" @(order.Status == "Pending" ? "selected" : "")>Chờ xử lý</option>
+                                                <option value="Processing" @(order.Status == "Processing" ? "selected" : "")>Đang giao</option>
+                                                <option value="Completed" @(order.Status == "Completed" ? "selected" : "")>Đã nhận/Hoàn tất</option>
+                                                <option value="Cancelled" @(order.Status == "Cancelled" ? "selected" : "") class="text-red-600 font-bold">Hủy đơn</option>
+                                            </select>
+                                        </div>
+                                    }
+                                }
+                                else
+                                { <span class="text-xs text-gray-400 italic">Không có hành động</span>}
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="tab-books" class="tab-content hidden bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden min-h-[500px]">
+        <div class="px-6 py-4 border-b border-gray-100 flex justify-between items-center"><h2 class="text-base font-bold text-gray-800">Kho Sách</h2><button onclick="openBookModal(0)" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 shadow-sm"><span class="material-icons-outlined text-lg">add_circle</span> Thêm sách mới</button></div>
+        <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+                <thead class="bg-gray-50/50 text-gray-500 text-xs uppercase font-bold border-b border-gray-100"><tr><th class="px-6 py-4">Ảnh</th><th class="px-6 py-4">Tên sách</th><th class="px-6 py-4">Thể loại</th><th class="px-6 py-4">Giá bán</th><th class="px-6 py-4 text-center">Tồn kho</th><th class="px-6 py-4 text-right">Thao tác</th></tr></thead>
+                <tbody class="divide-y divide-gray-100">
+                    @foreach (var b in Model.Books)
+                    {
+                        <tr class="hover:bg-gray-50 transition-colors">
+                            <td class="px-6 py-4"><img src="/Content/Images/@b.CoverUrl" class="w-10 h-14 object-cover rounded shadow-sm border" onerror="this.src='https://via.placeholder.com/50'" /></td>
+                            <td class="px-6 py-4"><div class="text-sm font-bold text-gray-900">@b.Title</div><div class="text-xs text-gray-500">@b.Author</div></td>
+                            <td class="px-6 py-4 text-sm text-gray-600">@b.Category</td>
+                            <td class="px-6 py-4 text-sm font-bold text-emerald-600">@((b.Price??0).ToString("N0")) đ</td>
+                            <td class="px-6 py-4 text-center"><div class="flex flex-col gap-1 items-center"><span class="bg-blue-50 text-blue-700 px-2 rounded text-[10px] font-bold w-16">Mượn: @b.BorrowStock</span><span class="bg-green-50 text-green-700 px-2 rounded text-[10px] font-bold w-16">Bán: @b.SaleStock</span></div></td>
+                            <td class="px-6 py-4 text-right">
+                                <div class="flex justify-end gap-3">
+                                    <button onclick="openBookModal(@b.Id)" class="text-blue-500 hover:text-blue-700"><span class="material-icons-outlined">edit</span></button>@using (Html.BeginForm("DeleteBook", "Admin", FormMethod.Post, new { onsubmit = "return confirm('Xóa?')" }))
+                                    {<input type="hidden" name="id" value="@b.Id" /><button class="text-gray-400 hover:text-red-600"><span class="material-icons-outlined">delete</span></button>}
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="tab-users" class="tab-content hidden bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden min-h-[500px]">
+        <div class="px-6 py-4 border-b border-gray-100 bg-white"><h2 class="text-base font-bold text-gray-800">Danh Sách Độc Giả</h2></div>
+        <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+                <thead class="bg-gray-50/50 text-gray-500 text-xs uppercase font-bold border-b border-gray-100">
+                    <tr><th class="px-6 py-4">Họ tên</th><th class="px-6 py-4">Email</th><th class="px-6 py-4">Vai trò</th><th class="px-6 py-4">Ngày tham gia</th><th class="px-6 py-4 text-right">Chi tiết</th></tr>
+                </thead>
+                <tbody class="divide-y divide-gray-100">
+                    @foreach (var u in Model.Users)
+                    {
+                        <tr class="hover:bg-gray-50 transition-colors">
+                            <td class="px-6 py-4 flex items-center gap-3">
+                                <div class="h-8 w-8 rounded-full bg-gray-200 overflow-hidden">
+                                    <img src="/Content/Images/@u.Avatar" class="h-full w-full object-cover" />
+                                </div>
+                                <span class="text-sm font-bold text-gray-900">@u.Name</span>
+                            </td>
+                            <td class="px-6 py-4 text-sm text-gray-600">@u.Email</td>
+                            <td class="px-6 py-4">
+                                @if (u.Role == "Admin")
+                                {<span class="bg-purple-100 text-purple-700 px-3 py-1 rounded-full text-[10px] font-bold uppercase">ADMIN</span>}
+                                else
+                                {<span class="bg-blue-50 text-blue-700 px-3 py-1 rounded-full text-[10px] font-bold uppercase">USER</span>}
+                            </td>
+                            <td class="px-6 py-4 text-sm text-gray-600">@(u.JoinDate.HasValue?u.JoinDate.Value.ToString("dd/MM/yyyy"):"-")</td>
+                            <td class="px-6 py-4 text-right">
+                                <a href="@Url.Action("Profile", "Account", new { id = u.Id })" class="text-xs font-bold text-emerald-600 border border-emerald-200 bg-white hover:bg-emerald-50 px-3 py-1.5 rounded transition-colors shadow-sm inline-flex items-center gap-1">
+                                    <span class="material-icons-outlined text-sm">visibility</span> Xem chi tiết
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="tab-documents" class="tab-content hidden bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden min-h-[500px]">
+        <iframe src="/Documents/IndexUpdate" class="w-full h-[600px] border-0 rounded-xl shadow-sm"></iframe>
+    </div>
+
+    <div id="tab-DigitalResources" class="tab-content hidden bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden min-h-[500px]">
+        <iframe src="/DigitalResources/IndexUpdate" class="w-full h-[600px] border-0 rounded-xl shadow-sm"></iframe>
+    </div>
+
+
+    <div id="tab-stats" class="tab-content hidden">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8"><div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm flex flex-col justify-between h-32"><div class="flex justify-between"><div class="p-2 bg-emerald-50 text-emerald-600 rounded-lg"><span class="material-icons-outlined text-2xl">book</span></div></div><div><p class="text-xs text-gray-500 uppercase font-bold">Tổng Lượt Mượn</p><h3 class="text-2xl font-bold text-gray-800">@Model.TotalBorrows</h3></div></div><div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm flex flex-col justify-between h-32"><div class="flex justify-between"><div class="p-2 bg-blue-50 text-blue-600 rounded-lg"><span class="material-icons-outlined text-2xl">shopping_bag</span></div></div><div><p class="text-xs text-gray-500 uppercase font-bold">Sách Đã Bán</p><h3 class="text-2xl font-bold text-gray-800">@Model.TotalBooksSold</h3></div></div><div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm flex flex-col justify-between h-32"><div class="flex justify-between"><div class="p-2 bg-yellow-50 text-yellow-600 rounded-lg"><span class="material-icons-outlined text-2xl">payments</span></div></div><div><p class="text-xs text-gray-500 uppercase font-bold">Doanh Thu</p><h3 class="text-2xl font-bold text-gray-800">@Model.TotalSalesRevenue.ToString("N0")đ</h3></div></div><div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm flex flex-col justify-between h-32"><div class="flex justify-between"><div class="p-2 bg-purple-50 text-purple-600 rounded-lg"><span class="material-icons-outlined text-2xl">people</span></div></div><div><p class="text-xs text-gray-500 uppercase font-bold">Tổng Độc Giả</p><h3 class="text-2xl font-bold text-gray-800">@Model.TotalUsers</h3></div></div></div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6"><div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm min-h-[350px]"><h3 class="text-sm font-bold text-gray-700 mb-6 flex items-center gap-2"><span class="material-icons-outlined text-emerald-500 text-lg">pie_chart</span> Thống kê Mượn theo Thể loại</h3><div class="h-64 flex justify-center relative"><canvas id="borrowChart"></canvas></div></div><div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm min-h-[350px]"><h3 class="text-sm font-bold text-gray-700 mb-6 flex items-center gap-2"><span class="material-icons-outlined text-blue-500 text-lg">show_chart</span> Doanh thu Bán Sách theo Ngày</h3><div class="h-64 relative"><canvas id="revenueChart"></canvas></div></div></div>
+    </div>
+
+</div>
+
+<div id="bookModal" class="fixed inset-0 z-50 hidden" aria-modal="true"><div class="fixed inset-0 bg-gray-900 bg-opacity-50" onclick="closeModal()"></div><div class="flex items-center justify-center min-h-screen px-4"><div class="bg-white rounded-lg shadow-xl w-full max-w-2xl z-10 p-6 relative"><div id="bookModalContent"><p class="text-center text-gray-500">Đang tải...</p></div></div></div></div>
+
+<script>
+    function switchTab(tabId) {
+        document.querySelectorAll('.tab-content').forEach(e => e.classList.add('hidden'));
+        document.getElementById('tab-' + tabId).classList.remove('hidden');
+        document.querySelectorAll('.tab-btn').forEach(btn => {btn.className = "tab-btn px-4 py-2 text-gray-600 hover:bg-gray-50 rounded-md whitespace-nowrap transition-all";});
+        document.getElementById('btn-' + tabId).className = "tab-btn px-4 py-2 bg-gray-900 text-white rounded-md shadow-sm whitespace-nowrap transition-all";
+        if(tabId === 'stats') { setTimeout(() => { if(window.borrowChart) window.borrowChart.resize(); if(window.revenueChart) window.revenueChart.resize(); }, 100); }
+    }
+    function openBookModal(id) {document.getElementById('bookModal').classList.remove('hidden'); fetch('/Admin/BookForm/' + id).then(r => r.text()).then(h => document.getElementById('bookModalContent').innerHTML = h).catch(e => console.error(e));}
+    function closeModal() {document.getElementById('bookModal').classList.add('hidden');}
+
+    document.addEventListener("DOMContentLoaded", function () {
+        var borrowLabels = @Html.Raw(Json.Encode(Model.BorrowByCategory.Select(x => x.Name)));
+        var borrowData = @Html.Raw(Json.Encode(Model.BorrowByCategory.Select(x => x.Value)));
+        var revenueLabels = @Html.Raw(Json.Encode(Model.SalesByDate.Select(x => x.Name)));
+        var revenueData = @Html.Raw(Json.Encode(Model.SalesByDate.Select(x => x.DecimalValue)));
+
+        var ctx1 = document.getElementById('borrowChart');
+        if (ctx1) { window.borrowChart = new Chart(ctx1.getContext('2d'), { type: 'doughnut', data: { labels: borrowLabels, datasets: [{ data: borrowData, backgroundColor: ['#10B981', '#3B82F6', '#F59E0B', '#8B5CF6', '#EF4444', '#6B7280'], borderWidth: 0 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'right' } } } }); }
+        var ctx2 = document.getElementById('revenueChart');
+        if (ctx2) { window.revenueChart = new Chart(ctx2.getContext('2d'), { type: 'line', data: { labels: revenueLabels, datasets: [{ label: 'Doanh thu (VNĐ)', data: revenueData, borderColor: '#3B82F6', backgroundColor: 'rgba(59, 130, 246, 0.1)', borderWidth: 2, fill: true, tension: 0.4 }] }, options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, ticks: { callback: function(value) { return value.toLocaleString() + 'đ'; } } } } } }); }
+    });
+</script>

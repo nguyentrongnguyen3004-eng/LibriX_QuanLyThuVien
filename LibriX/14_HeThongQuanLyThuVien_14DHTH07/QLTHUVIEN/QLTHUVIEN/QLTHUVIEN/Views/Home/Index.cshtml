@@ -1,0 +1,272 @@
+﻿@model QLTHUVIEN.Models.ViewModels.HomeViewModel
+@{
+    ViewBag.Title = "Trang Chủ";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link href="https://fonts.googleapis.com" rel="preconnect" />
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@48,400,1,0" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<script>
+    tailwind.config = {
+        darkMode: "class",
+        theme: {
+            extend: {
+                colors: {
+                    primary: "#00a67e",
+                    secondary: "#4f46e5",
+                    "background-light": "#f3f4f6",
+                    "background-dark": "#111827",
+                    "card-light": "#ffffff",
+                    "card-dark": "#1f2937",
+                },
+                fontFamily: {
+                    display: ["Inter", "sans-serif"],
+                    sans: ["Inter", "sans-serif"],
+                },
+                borderRadius: {
+                    DEFAULT: "0.5rem",
+                },
+            },
+        },
+    };
+</script>
+<style>
+    ::-webkit-scrollbar {
+        width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background-color: #cbd5e1;
+        border-radius: 20px;
+    }
+
+    .dark ::-webkit-scrollbar-thumb {
+        background-color: #4b5563;
+    }
+</style>
+
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    <!-- HERO SECTION -->
+    <section class="relative bg-gradient-to-br from-blue-500 via-blue-600 to-indigo-700 rounded-2xl p-8 md:p-12 overflow-hidden shadow-lg">
+        @*<div class="absolute right-0 top-0 h-full w-1/2 opacity-10 pointer-events-none hidden md:block">
+                <svg class="h-full w-full fill-current text-white" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M45,-76C58,-69,68,-57,76,-44C84,-31,90,-16,88,-1C86,14,76,29,66,42C56,55,46,66,33,74C20,82,3,87,-13,85C-29,83,-44,74,-56,63C-68,52,-77,39,-81,25C-85,11,-84,-4,-78,-18C-72,-32,-61,-45,-49,-55C-37,-65,-24,-72,-9,-73C6,-74,20,-69,32,-76Z" transform="translate(100 100)"></path>
+                </svg>
+            </div>*@
+        <div class="relative z-10 max-w-2xl">
+            <h1 class="text-3xl md:text-4xl font-bold text-white mb-4 leading-tight">
+                Chào mừng đến với LibriX
+            </h1>
+            <p class="text-white/90 text-lg mb-8 leading-relaxed">
+                Khám phá kho tàng tri thức vô tận, kết nối với cộng đồng đọc sách và nâng cao kiến thức của bạn mỗi ngày.
+            </p>
+            <div class="flex flex-wrap gap-4">
+                <a href="@Url.Action("Store","Books")" asp-controller="Services" class="bg-emerald-800/30 hover:bg-emerald-800/50 text-white border border-white/30 font-semibold py-2.5 px-6 rounded-lg backdrop-blur-sm transition-all">
+                    <span class="material-icons-round text-xl">menu_book</span>
+                    Khám phá sách
+                </a>
+                <a href="@Url.Action("Index","Services")" asp-controller="Services" class="bg-emerald-800/30 hover:bg-emerald-800/50 text-white border border-white/30 font-semibold py-2.5 px-6 rounded-lg backdrop-blur-sm transition-all">
+                    Tìm hiểu dịch vụ
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN CONTENT GRID -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <!-- LEFT COLUMN: Thông Báo & Sách Mới -->
+        <div class="lg:col-span-2 space-y-8">
+            <!-- Thông Báo Mới -->
+            <div>
+                <div class="flex items-center gap-2 mb-4">
+                    <span class="material-icons-round text-primary text-2xl">notifications_active</span>
+                    <h2 class="text-xl font-bold text-gray-900 dark:text-white">Thông Báo Mới</h2>
+                </div>
+                @if (!Model.Announcements.Any())
+                {
+                    <div class="bg-card-light dark:bg-card-dark rounded-xl p-5 text-center text-gray-500">
+                        Không có thông báo nào.
+                    </div>
+                }
+                else
+                {
+                    foreach (var item in Model.Announcements)
+                    {
+                        <div class="announcement-item bg-card-light dark:bg-card-dark rounded-xl p-5 border border-gray-100 dark:border-gray-700 shadow-sm hover:shadow-md transition-shadow mb-4">
+                            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-3">
+                                @{
+                                    string badgeClass = "bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 text-xs font-bold px-2.5 py-1 rounded uppercase";
+
+                                    if (!string.IsNullOrEmpty(item.Type))
+                                    {
+                                        switch (item.Type.ToLower())
+                                        {
+                                            case "quan trọng":
+                                                badgeClass = "bg-rose-100 dark:bg-rose-900/30 text-rose-600 dark:text-rose-300 text-xs font-bold px-2.5 py-1 rounded uppercase";
+                                                break;
+                                            case "sự kiện":
+                                                badgeClass = "bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-300 text-xs font-bold px-2.5 py-1 rounded uppercase";
+                                                break;
+                                        }
+                                    }
+                                }
+                                <span class="@badgeClass">@item.Type</span>
+                                <div class="flex items-center text-gray-400 text-xs mt-2 sm:mt-0 gap-1">
+                                    <span class="material-icons-round text-sm">calendar_today</span>
+                                    <span>@item.Date</span>
+                                </div>
+                            </div>
+                            <h3 class="text-lg font-semibold text-gray-800 dark:text-white mb-2">@item.Title</h3>
+                            <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">@item.Content</p>
+                        </div>
+                    }
+                }
+                <div class="px-4 py-3 border-t border-gray-200 dark:border-gray-700 flex items-center justify-between mt-4">
+                    <p id="pageInfo" class="text-sm text-gray-500 dark:text-gray-400"></p>
+                    <div id="pagination" class="inline-flex rounded-md shadow-sm"></div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- RIGHT COLUMN: Đọc Nhiều-->
+        <div class="space-y-8">
+            <div class="bg-card-light dark:bg-card-dark rounded-xl border border-gray-100 dark:border-gray-700 shadow-sm overflow-hidden">
+                <div class="flex items-center gap-2 p-4 border-b border-gray-100 dark:border-gray-700">
+                    <span class="material-icons-round text-primary text-2xl">trending_up</span>
+                    <h2 class="text-xl font-bold text-gray-900 dark:text-white">Đọc Nhiều</h2>
+                </div>
+                @{
+                    int rank = 1;
+                }
+                @foreach (var book in Model.MostBorrowedBooks)
+                {
+                    <div class="flex items-center p-4 border-b border-gray-100 dark:border-gray-700 last:border-b-0 hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors cursor-pointer group">
+                        <span class="text-2xl font-bold text-gray-200 dark:text-gray-700 mr-4 group-hover:text-primary transition-colors">@rank</span>
+                        <img src="/Content/Images/@book.CoverUrl" alt="@book.Title" class="w-12 h-16 object-cover rounded shadow-sm" />
+                        <div class="ml-4 flex-1">
+                            <a asp-action="Detail" asp-controller="Books" asp-route-id="@book.Id">
+                                <h4 class="text-sm font-bold text-gray-800 dark:text-gray-100 line-clamp-1 hover:text-primary">@book.Title</h4>
+                            </a>
+                            <p class="text-xs text-gray-500 dark:text-gray-400 mb-1">@book.Author</p>
+                        </div>
+                    </div>
+                    rank++;
+                }
+            </div>
+        </div>
+    </div>
+
+
+    <!-- SÁCH MỚI CẬP NHẬT -->
+    <section>
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="text-2xl font-bold text-gray-900 dark:text-white">Sách Mới Cập Nhật</h2>
+            <a href="@Url.Action("Store","Books")" asp-controller="Books" class="text-primary hover:text-emerald-700 dark:hover:text-emerald-400 text-sm font-medium flex items-center transition-colors">
+                Xem tất cả
+                <span class="material-icons-round text-lg ml-1">arrow_forward</span>
+            </a>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            @foreach (var book in Model.LatestBooks)
+            {
+                { Html.RenderPartial("_BookCard", book); }
+            }
+
+        </div>
+    </section>
+</div>
+
+<script>
+    const items = Array.from(document.querySelectorAll('.announcement-item'));
+    const rowsPerPage = 3;
+    let currentPage = 1;
+
+    function createBtn(text, action) {
+        const btn = document.createElement('button');
+        btn.innerText = text;
+        btn.className =
+            'px-3 py-2 min-w-[36px] flex items-center justify-center ' +
+            'border border-gray-300 dark:border-gray-600 ' +
+            'bg-white dark:bg-gray-800 ' +
+            'text-gray-600 dark:text-gray-300 ' +
+            'hover:bg-primary hover:text-white ' +
+            'rounded-lg shadow-sm transition-all duration-200';
+
+        btn.onclick = action;
+        return btn;
+    }
+
+    function renderPagination(totalPages) {
+        const pagination = document.getElementById('pagination');
+        pagination.innerHTML = '';
+
+        pagination.appendChild(createBtn('<<', () => { currentPage = 1; renderPage(); }));
+        pagination.appendChild(createBtn('◀', () => {
+            if (currentPage > 1) currentPage--;
+            renderPage();
+        }));
+
+        for (let i = 1; i <= totalPages; i++) {
+            const btn = document.createElement('button');
+            btn.innerText = i;
+            btn.dataset.page = i;
+            btn.className =
+                'page-btn px-3 py-2 border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800';
+            btn.onclick = () => {
+                currentPage = i;
+                renderPage();
+            };
+            pagination.appendChild(btn);
+        }
+
+        pagination.appendChild(createBtn('▶', () => {
+            if (currentPage < totalPages) currentPage++;
+            renderPage();
+        }));
+        pagination.appendChild(createBtn('>>', () => {
+            currentPage = totalPages;
+            renderPage();
+        }));
+    }
+
+    function renderPage() {
+        const start = (currentPage - 1) * rowsPerPage;
+        const end = start + rowsPerPage;
+
+        items.forEach((item, index) => {
+            item.style.display = index >= start && index < end ? '' : 'none';
+        });
+
+        const totalPages = Math.ceil(items.length / rowsPerPage);
+        document.getElementById('pageInfo').innerText =
+            `Trang ${currentPage}/${totalPages} — Hiển thị ${start + 1}–${Math.min(end, items.length)} trong ${items.length} thông báo`;
+
+        document.querySelectorAll('.page-btn').forEach(btn => {
+            btn.classList.remove('bg-primary', 'text-white');
+            btn.classList.add('bg-white', 'text-gray-700', 'dark:bg-gray-800', 'dark:text-gray-200');
+        });
+
+
+        const activeBtn = document.querySelector(`.page-btn[data-page="${currentPage}"]`);
+        if (activeBtn) {
+            activeBtn.classList.remove('bg-white', 'text-gray-700', 'dark:bg-gray-800', 'dark:text-gray-200');
+            activeBtn.classList.add('bg-primary', 'text-white');
+
+        }
+    }
+
+    if (items.length > rowsPerPage) {
+        const totalPages = Math.ceil(items.length / rowsPerPage);
+        renderPagination(totalPages);
+        renderPage();
+    }
+</script>

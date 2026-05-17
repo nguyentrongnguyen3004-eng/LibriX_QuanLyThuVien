@@ -1,0 +1,135 @@
+﻿@model List<QLTHUVIEN.Controllers.ServiceViewModel>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet" />
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#10b981", 
+                        secondary: "#4f46e5", 
+                        "background-light": "#f3f4f6", 
+                        "background-dark": "#111827", 
+                        "card-light": "#ffffff",
+                        "card-dark": "#1f2937",
+                        "text-main-light": "#1f2937",
+                        "text-main-dark": "#f9fafb",
+                        "text-sub-light": "#6b7280",
+                        "text-sub-dark": "#9ca3af",
+                    },
+                    fontFamily: {
+                        display: ["Inter", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.5rem",
+                    },
+                },
+            },
+        };
+</script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-text-main-light dark:text-text-main-dark transition-colors duration-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="text-center mb-12">
+            <h1 class="text-3xl font-bold mb-4 text-text-main-light dark:text-text-main-dark">Dịch Vụ Thư Viện</h1>
+            <p class="max-w-2xl mx-auto text-text-sub-light dark:text-text-sub-dark">
+                Chúng tôi cung cấp đa dạng các dịch vụ tiện ích nhằm hỗ trợ tối đa nhu cầu học tập, nghiên cứu và giải trí của bạn đọc.
+            </p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16">
+            <div class="bg-card-light dark:bg-card-dark p-6 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 flex items-start gap-4 hover:shadow-md transition-shadow">
+                <div class="flex-shrink-0 bg-green-50 dark:bg-green-900/30 p-3 rounded-lg">
+                    <span class="material-icons-outlined text-primary text-3xl">menu_book</span>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold mb-2 text-text-main-light dark:text-text-main-dark">Mượn sách về nhà</h3>
+                    <p class="text-sm text-text-sub-light dark:text-text-sub-dark leading-relaxed">
+                        Cho phép thành viên mượn tối đa 3 cuốn sách trong vòng 14 ngày. Miễn phí hoàn toàn.
+                    </p>
+                </div>
+            </div>
+            <div class="bg-card-light dark:bg-card-dark p-6 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 flex items-start gap-4 hover:shadow-md transition-shadow">
+                <div class="flex-shrink-0 bg-green-50 dark:bg-green-900/30 p-3 rounded-lg">
+                    <span class="material-icons-outlined text-primary text-3xl">chair</span>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold mb-2 text-text-main-light dark:text-text-main-dark">Phòng đọc tại chỗ</h3>
+                    <p class="text-sm text-text-sub-light dark:text-text-sub-dark leading-relaxed">
+                        Không gian yên tĩnh, thoáng mát với đầy đủ tiện nghi cho việc học tập.
+                    </p>
+                </div>
+            </div>
+            <div class="bg-card-light dark:bg-card-dark p-6 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 flex items-start gap-4 hover:shadow-md transition-shadow">
+                <div class="flex-shrink-0 bg-green-50 dark:bg-green-900/30 p-3 rounded-lg">
+                    <span class="material-icons-outlined text-primary text-3xl">dns</span>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold mb-2 text-text-main-light dark:text-text-main-dark">Truy cập CSDL trực tuyến</h3>
+                    <p class="text-sm text-text-sub-light dark:text-text-sub-dark leading-relaxed">
+                        Truy cập miễn phí vào hàng ngàn tạp chí khoa học và ebook quốc tế.
+                    </p>
+                </div>
+            </div>
+            <div class="bg-card-light dark:bg-card-dark p-6 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 flex items-start gap-4 hover:shadow-md transition-shadow">
+                <div class="flex-shrink-0 bg-green-50 dark:bg-green-900/30 p-3 rounded-lg">
+                    <span class="material-icons-outlined text-primary text-3xl">search</span>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold mb-2 text-text-main-light dark:text-text-main-dark">Hỗ trợ nghiên cứu</h3>
+                    <p class="text-sm text-text-sub-light dark:text-text-sub-dark leading-relaxed">
+                        Dịch vụ tư vấn, hỗ trợ tìm kiếm tài liệu cho luận văn, đồ án.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="text-center mb-10">
+            <h2 class="text-2xl font-bold text-text-main-light dark:text-text-main-dark">Tiện Ích Đi Kèm</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+            <div class="bg-card-light dark:bg-card-dark p-6 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 text-center hover:shadow-md transition-shadow flex flex-col items-center">
+                <span class="material-icons-outlined text-text-sub-light dark:text-text-sub-dark text-4xl mb-4">computer</span>
+                <h3 class="text-base font-bold mb-2 text-text-main-light dark:text-text-main-dark">Máy tính công cộng</h3>
+                <p class="text-xs text-text-sub-light dark:text-text-sub-dark leading-relaxed">
+                    Hệ thống máy tính cấu hình cao phục vụ tra cứu và học tập.
+                </p>
+            </div>
+            <div class="bg-card-light dark:bg-card-dark p-6 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 text-center hover:shadow-md transition-shadow flex flex-col items-center">
+                <span class="material-icons-outlined text-text-sub-light dark:text-text-sub-dark text-4xl mb-4">wifi</span>
+                <h3 class="text-base font-bold mb-2 text-text-main-light dark:text-text-main-dark">Wifi miễn phí</h3>
+                <p class="text-xs text-text-sub-light dark:text-text-sub-dark leading-relaxed">
+                    Hệ thống Wifi tốc độ cao phủ sóng toàn bộ khuôn viên thư viện.
+                </p>
+            </div>
+            <div class="bg-card-light dark:bg-card-dark p-6 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 text-center hover:shadow-md transition-shadow flex flex-col items-center">
+                <span class="material-icons-outlined text-text-sub-light dark:text-text-sub-dark text-4xl mb-4">print</span>
+                <h3 class="text-base font-bold mb-2 text-text-main-light dark:text-text-main-dark">In ấn &amp; Photocopy</h3>
+                <p class="text-xs text-text-sub-light dark:text-text-sub-dark leading-relaxed">
+                    Dịch vụ in ấn tài liệu tự phục vụ với chi phí thấp.
+                </p>
+            </div>
+            <div class="bg-card-light dark:bg-card-dark p-6 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 text-center hover:shadow-md transition-shadow flex flex-col items-center">
+                <span class="material-icons-outlined text-text-sub-light dark:text-text-sub-dark text-4xl mb-4">local_cafe</span>
+                <h3 class="text-base font-bold mb-2 text-text-main-light dark:text-text-main-dark">Khu vực Cà phê sách</h3>
+                <p class="text-xs text-text-sub-light dark:text-text-sub-dark leading-relaxed">
+                    Không gian thư giãn, thưởng thức đồ uống và đọc sách.
+                </p>
+            </div>
+        </div>
+        <div class="bg-secondary rounded-2xl p-10 text-center text-white relative overflow-hidden">
+            <div class="absolute top-0 right-0 -mr-16 -mt-16 w-64 h-64 rounded-full bg-white opacity-5 pointer-events-none"></div>
+            <div class="absolute bottom-0 left-0 -ml-16 -mb-16 w-48 h-48 rounded-full bg-white opacity-5 pointer-events-none"></div>
+            <div class="relative z-10">
+                <h2 class="text-2xl font-bold mb-3">Cần hỗ trợ thêm?</h2>
+                <p class="max-w-2xl mx-auto mb-8 text-blue-100 text-sm sm:text-base">
+                    Đội ngũ thủ thư của chúng tôi luôn sẵn sàng giải đáp mọi thắc mắc và hỗ trợ bạn tìm kiếm thông tin cần thiết.
+                </p>
+                <button class="bg-white text-secondary font-semibold py-3 px-8 rounded-lg shadow-lg hover:bg-gray-50 transition-colors duration-200">
+                    Liên hệ ngay
+                </button>
+            </div>
+        </div>
+    </div>
+
+</body>

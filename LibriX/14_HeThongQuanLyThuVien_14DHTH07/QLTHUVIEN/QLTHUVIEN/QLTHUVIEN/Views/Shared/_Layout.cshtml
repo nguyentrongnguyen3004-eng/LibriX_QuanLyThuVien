@@ -1,0 +1,275 @@
+﻿@{
+    Layout = null;
+    bool isLoggedIn = Session["UserId"] != null;
+    bool isAdmin = Session["Role"]?.ToString() == "Admin";
+
+    string fullName = Session["FullName"]?.ToString() ?? "Người dùng";
+    string roleText = isAdmin ? "Quản trị viên" : "Thành viên";
+}
+@using QLTHUVIEN.Models
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>@ViewBag.Title - LibriX</title>
+    <link type="image/png" rel="icon" href="~/Content/Images/LogoLibriX.png" />
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+
+    <style>
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 10px;
+        }
+
+        .menu-parent {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            padding: 12px 16px;
+            color: #94a3b8;
+            font-weight: 700;
+            font-size: 0.75rem; 
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            transition: all 0.2s;
+            border-radius: 8px;
+        }
+
+            .menu-parent:hover, .menu-parent.active {
+                background: rgba(255, 255, 255, 0.05);
+                color: #10b981; 
+            }
+
+        .menu-child {
+            display: flex;
+            align-items: center;
+            padding: 8px 16px 8px 36px; 
+            color: #cbd5e1;
+            font-size: 0.9rem;
+            transition: 0.2s;
+            border-radius: 8px;
+            margin-top: 2px;
+        }
+
+            .menu-child:hover {
+                color: white;
+                background: rgba(255, 255, 255, 0.1);
+            }
+
+        .arrow-icon {
+            transition: transform 0.2s;
+        }
+
+        .rotate-180 {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+
+<body class="min-h-screen flex bg-slate-50 text-slate-900 font-sans">
+
+    <aside class="w-64 bg-slate-900 text-white flex flex-col fixed h-full border-r border-slate-800 z-50">
+
+        <div class="p-6 flex items-center gap-3 border-b border-slate-800">
+            <i data-lucide="book-open" class="text-emerald-400 w-7 h-7"></i>
+            <h1 class="text-xl font-bold tracking-tight">LibriX</h1>
+        </div>
+
+        <nav class="flex-1 p-3 space-y-2 overflow-y-auto custom-scrollbar">
+
+            <div>
+                <button onclick="toggleMenu('group-thongtin', this)" class="menu-parent">
+                    <span>Thông tin chung</span>
+                    <span class="material-icons text-lg arrow-icon">expand_more</span>
+                </button>
+
+                <div id="group-thongtin" class="hidden flex-col mb-2">
+                    <a class="menu-child group" href="@Url.Action("Index","Home")">
+                        <span class="material-symbols-rounded text-lg mr-3 group-hover:text-emerald-400">home</span>
+                        Trang chủ
+                    </a>
+                    <a class="menu-child group" href="@Url.Action("About","Home")">
+                        <span class="material-symbols-rounded text-lg mr-3 group-hover:text-emerald-400">info</span>
+                        Giới thiệu
+                    </a>
+                    <a class="menu-child group" href="@Url.Action("Index","Services")">
+                        <span class="material-symbols-rounded text-lg mr-3 group-hover:text-emerald-400">design_services</span>
+                        Dịch vụ
+                    </a>
+                </div>
+            </div>
+
+            <div>
+                <button onclick="toggleMenu('group-tainguyen', this)" class="menu-parent">
+                    <span>Tài nguyên &amp; Tài liệu</span>
+                    <span class="material-icons text-lg arrow-icon">expand_more</span>
+                </button>
+
+                <div id="group-tainguyen" class="hidden flex-col mb-2">
+                    <a class="menu-child group" href="@Url.Action("Store","Books")">
+                        <span class="material-symbols-rounded text-lg mr-3 group-hover:text-emerald-400">library_books</span>
+                        Thư viện sách
+                    </a>
+                    <a class="menu-child group" href="@Url.Action("Index","DigitalResources")">
+                        <span class="material-symbols-rounded text-lg mr-3 group-hover:text-emerald-400">database</span>
+                        Tài nguyên số
+                    </a>
+                    <a class="menu-child group" href="@Url.Action("Index","Documents")">
+                        <span class="material-symbols-rounded text-lg mr-3 group-hover:text-emerald-400">description</span>
+                        Văn bản - Biểu mẫu
+                    </a>
+                </div>
+            </div>
+
+            @if (isLoggedIn)
+            {
+                if (!isAdmin)
+                {
+                    <div>
+                        <button onclick="toggleMenu('group-canhan', this)" class="menu-parent">
+                            <span>Cá nhân</span>
+                            <span class="material-icons text-lg arrow-icon">expand_more</span>
+                        </button>
+
+                        <div id="group-canhan" class="hidden flex-col mb-2">
+                            <a class="menu-child group relative" href="@Url.Action("Index","Cart")">
+                                <span class="material-icons text-lg mr-3 group-hover:text-emerald-400">shopping_cart</span>
+                                Giỏ hàng
+                                @{
+                                    var cartList = Session["Cart"] as List<CartItemViewModel>;
+                                    var count = (cartList != null) ? cartList.Sum(x => x.Quantity) : 0;
+                                }
+                                @if (count > 0)
+                                {
+                                    <span class="absolute right-2 bg-red-500 text-white text-[10px] font-bold px-1.5 rounded-full">@count</span>
+                                }
+                            </a>
+                            <a class="menu-child group" href="@Url.Action("Wishlist", "Books")">
+                                <span class="material-icons text-lg mr-3 group-hover:text-red-500">favorite</span>
+                                Yêu thích
+                            </a>
+                            <a class="menu-child group" href="@Url.Action("Profile","Account")">
+                                <span class="material-icons text-lg mr-3 group-hover:text-emerald-400">person</span>
+                                Hồ sơ cá nhân
+                            </a>
+                        </div>
+                    </div>
+                }
+
+                if (isAdmin)
+                {
+                    <div>
+                        <button onclick="toggleMenu('group-quantri', this)" class="menu-parent">
+                            <span>Quản trị</span>
+                            <span class="material-icons text-lg arrow-icon">expand_more</span>
+                        </button>
+
+                        <div id="group-quantri" class="hidden flex-col mb-2">
+                            <a class="menu-child group" href="@Url.Action("Dashboard","Admin")">
+                                <span class="material-icons text-lg mr-3 group-hover:text-emerald-400">dashboard</span>
+                                Bảng điều khiển
+                            </a>
+                            <a class="menu-child group" href="@Url.Action("Profile","Account")">
+                                <span class="material-icons text-lg mr-3 group-hover:text-emerald-400">person</span>
+                                Hồ sơ cá nhân
+                            </a>
+                        </div>
+                    </div>
+                }
+            }
+
+        </nav>
+
+        <div class="p-4 border-t border-slate-800 bg-slate-900">
+            @if (isLoggedIn)
+            {
+                <div class="flex items-center gap-3 mb-4 px-2">
+                    <img src="https://ui-avatars.com/api/?name=@fullName&background=10B981&color=fff"
+                         alt="User Avatar" class="h-10 w-10 rounded-full object-cover border-2 border-slate-700 shadow-sm" />
+                    <div class="overflow-hidden">
+                        <p class="text-sm font-bold text-white truncate">@fullName</p>
+                        <p class="text-xs text-slate-400 truncate">@roleText</p>
+                    </div>
+                </div>
+
+                <a href="@Url.Action("Logout","Account")"
+                   class="flex items-center justify-center w-full px-4 py-2 text-sm font-medium text-slate-300 bg-slate-800 hover:bg-slate-700 hover:text-white rounded-lg transition-all border border-slate-700">
+                    <span class="material-icons text-sm mr-2">logout</span>
+                    Đăng xuất
+                </a>
+            }
+            else
+            {
+                <div class="grid grid-cols-2 gap-2">
+                    <a href="@Url.Action("Login","Account")"
+                       class="flex items-center justify-center px-3 py-2 text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-700 rounded-lg transition-colors">
+                        Đăng nhập
+                    </a>
+                    <a href="@Url.Action("Register","Account")"
+                       class="flex items-center justify-center px-3 py-2 text-sm font-medium text-slate-300 bg-slate-800 hover:bg-slate-700 hover:text-white rounded-lg transition-colors">
+                        Đăng ký
+                    </a>
+                </div>
+            }
+        </div>
+    </aside>
+
+    <main class="flex-1 ml-64 min-w-0 flex flex-col">
+        <header class="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-slate-200 px-8 py-3 flex justify-between items-center shadow-sm">
+            <div class="text-sm text-slate-500">@ViewBag.Title</div>
+            <div class="flex items-center gap-4">
+                @if (isLoggedIn)
+                {
+                    <span class="text-sm font-medium text-slate-700">Xin chào, <span class="text-emerald-600">@fullName</span> 👋</span>
+                }
+                else
+                {
+                    <span class="text-sm text-slate-400 italic">Khách vãng lai</span>
+                }
+            </div>
+        </header>
+
+        <div class="p-8">
+            @RenderBody()
+        </div>
+    </main>
+
+    <script>
+        lucide.createIcons();
+
+        function toggleMenu(menuId, btn) {
+            var menu = document.getElementById(menuId);
+            var arrow = btn.querySelector('.arrow-icon');
+
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+                menu.classList.add('flex');
+                btn.classList.add('active'); 
+                if (arrow) arrow.classList.add('rotate-180');
+            } else {
+                menu.classList.add('hidden');
+                menu.classList.remove('flex'); btn.classList.remove('active');
+                if (arrow) arrow.classList.remove('rotate-180');
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+        });
+    </script>
+
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

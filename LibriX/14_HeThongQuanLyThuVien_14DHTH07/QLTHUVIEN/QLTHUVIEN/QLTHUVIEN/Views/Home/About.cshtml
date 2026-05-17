@@ -1,0 +1,181 @@
+﻿@{
+    ViewBag.Title = "Về Chúng Tôi";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<script>
+    tailwind.config = {
+        darkMode: "class",
+        theme: {
+            extend: {
+                colors: {
+                    primary: "#00bfa5",
+                    "background-light": "#f8fafc",
+                    "background-dark": "#0f172a",
+                    "card-light": "#ffffff",
+                    "card-dark": "#1e293b",
+                    "text-light": "#334155",
+                    "text-dark": "#e2e8f0",
+                    "heading-light": "#1e293b",
+                    "heading-dark": "#f8fafc",
+                },
+                fontFamily: {
+                    display: ["Inter", "sans-serif"],
+                    body: ["Inter", "sans-serif"],
+                },
+                borderRadius: {
+                    DEFAULT: "0.5rem",
+                    'xl': '1rem',
+                    '2xl': '1.5rem',
+                },
+            },
+        },
+    };
+</script>
+<style>
+    body {
+        font-family: 'Inter', sans-serif;
+    }
+</style>
+<body class="bg-background-light dark:bg-background-dark text-text-light dark:text-text-dark transition-colors duration-300">
+    <div class="container mx-auto px-4 py-12 max-w-6xl">
+        <div class="text-center mb-16">
+            <h1 class="text-4xl font-extrabold text-heading-light dark:text-heading-dark mb-6">Về Chúng Tôi</h1>
+            <p class="max-w-2xl mx-auto text-lg text-gray-600 dark:text-gray-400">
+                LibriX không chỉ là một thư viện, mà là không gian kết nối tri thức và nuôi dưỡng niềm đam mê học tập suốt đời.
+            </p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+            <div class="bg-card-light dark:bg-card-dark p-8 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 hover:shadow-md transition-shadow">
+                <div class="w-12 h-12 bg-green-100 dark:bg-green-900/30 rounded-lg flex items-center justify-center mb-6">
+                    <span class="material-icons text-green-600 dark:text-green-400 text-2xl">flag</span>
+                </div>
+                <h3 class="text-2xl font-bold text-heading-light dark:text-heading-dark mb-4">Sứ Mệnh</h3>
+                <p class="text-gray-600 dark:text-gray-400 leading-relaxed">
+                    Cung cấp nguồn tài liệu phong phú, đa dạng và các dịch vụ thông tin chất lượng cao nhằm hỗ trợ hoạt động giảng dạy, học tập và nghiên cứu của cộng đồng. Chúng tôi cam kết tạo ra môi trường học tập thân thiện và hiện đại.
+                </p>
+            </div>
+            <div class="bg-card-light dark:bg-card-dark p-8 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 hover:shadow-md transition-shadow">
+                <div class="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 rounded-lg flex items-center justify-center mb-6">
+                    <span class="material-icons text-blue-600 dark:text-blue-400 text-2xl">track_changes</span>
+                </div>
+                <h3 class="text-2xl font-bold text-heading-light dark:text-heading-dark mb-4">Tầm Nhìn</h3>
+                <p class="text-gray-600 dark:text-gray-400 leading-relaxed">
+                    Trở thành trung tâm tri thức hàng đầu, ứng dụng công nghệ hiện đại trong quản lý và vận hành, kết nối với mạng lưới thư viện toàn cầu để mang lại giá trị tốt nhất cho người dùng.
+                </p>
+            </div>
+        </div>
+        <div class="bg-card-light dark:bg-card-dark rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-8 md:p-12 mb-16">
+            <div class="flex items-center gap-3 mb-10">
+                <span class="material-icons text-yellow-500 text-3xl">history_edu</span>
+                <h2 class="text-2xl font-bold text-heading-light dark:text-heading-dark">Lịch Sử Hình Thành</h2>
+            </div>
+            <div class="relative pl-4">
+                <div class="absolute left-[27px] top-2 bottom-4 w-0.5 bg-gray-200 dark:bg-gray-700"></div>
+                <div class="space-y-10">
+                    <div class="relative pl-12">
+                        <div class="absolute left-[21px] top-1.5 w-3.5 h-3.5 bg-primary rounded-full border-2 border-white dark:border-card-dark z-10"></div>
+                        <h4 class="text-lg font-bold text-heading-light dark:text-heading-dark mb-1">2010 - Thành lập</h4>
+                        <p class="text-gray-600 dark:text-gray-400">LibriX được thành lập với quy mô nhỏ, phục vụ nhu cầu đọc sách cơ bản.</p>
+                    </div>
+                    <div class="relative pl-12">
+                        <div class="absolute left-[21px] top-1.5 w-3.5 h-3.5 bg-primary rounded-full border-2 border-white dark:border-card-dark z-10"></div>
+                        <h4 class="text-lg font-bold text-heading-light dark:text-heading-dark mb-1">2015 - Mở rộng quy mô</h4>
+                        <p class="text-gray-600 dark:text-gray-400">Chuyển đến cơ sở mới, tăng số lượng đầu sách lên 10.000 bản và áp dụng hệ thống quản lý số.</p>
+                    </div>
+                    <div class="relative pl-12">
+                        <div class="absolute left-[21px] top-1.5 w-3.5 h-3.5 bg-primary rounded-full border-2 border-white dark:border-card-dark z-10"></div>
+                        <h4 class="text-lg font-bold text-heading-light dark:text-heading-dark mb-1">2020 - Chuyển đổi số</h4>
+                        <p class="text-gray-600 dark:text-gray-400">Ra mắt nền tảng thư viện số, tích hợp AI và cho phép mượn trả tự động.</p>
+                    </div>
+                    <div class="relative pl-12">
+                        <div class="absolute left-[21px] top-1.5 w-3.5 h-3.5 bg-primary rounded-full border-2 border-white dark:border-card-dark z-10"></div>
+                        <h4 class="text-lg font-bold text-heading-light dark:text-heading-dark mb-1">2025 - Hiện tại</h4>
+                        <p class="text-gray-600 dark:text-gray-400">Tiếp tục phát triển với hơn 50.000 đầu sách và 10.000 thành viên thường xuyên.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="mb-12">
+            <div class="text-center mb-12">
+                <div class="flex items-center justify-center gap-3 mb-2">
+                    <span class="material-icons text-gray-500 dark:text-gray-400 text-3xl">groups</span>
+                    <h2 class="text-3xl font-bold text-heading-light dark:text-heading-dark">Đội Ngũ Của Chúng Tôi</h2>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Thủ thư trưởng -->
+                <div class="bg-card-light dark:bg-card-dark rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6 flex flex-col items-center text-center hover:translate-y-[-4px] transition-transform duration-300">
+                    <div class="w-24 h-24 rounded-full overflow-hidden mb-4 border-2 border-gray-100 dark:border-gray-700">
+                        <img class="w-full h-full object-cover"
+                             src="~/Content/Images/account4.png" />
+                    </div>
+                    <h4 class="text-lg font-bold text-heading-light dark:text-heading-dark mb-1">
+                        Trần Thị Minh Anh
+                    </h4>
+                    <span class="text-primary text-sm font-medium mb-3">
+                        Thủ thư trưởng
+                    </span>
+                    <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
+                        Quản lý toàn bộ hoạt động thư viện, định hướng chiến lược và phát triển tài nguyên học thuật.
+                    </p>
+                </div>
+
+                <!-- Thủ thư số hóa -->
+                <div class="bg-card-light dark:bg-card-dark rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6 flex flex-col items-center text-center hover:translate-y-[-4px] transition-transform duration-300">
+                    <div class="w-24 h-24 rounded-full overflow-hidden mb-4 border-2 border-gray-100 dark:border-gray-700">
+                        <img class="w-full h-full object-cover"
+                             src="~/Content/Images/account1.png" />
+                    </div>
+                    <h4 class="text-lg font-bold text-heading-light dark:text-heading-dark mb-1">
+                        Lê Hoàng Phúc
+                    </h4>
+                    <span class="text-primary text-sm font-medium mb-3">
+                        Thủ thư số hóa
+                    </span>
+                    <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
+                        Phụ trách số hóa tài liệu, quản lý kho sách điện tử và hệ thống tài nguyên trực tuyến.
+                    </p>
+                </div>
+
+                <!-- Thủ thư mượn – trả -->
+                <div class="bg-card-light dark:bg-card-dark rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6 flex flex-col items-center text-center hover:translate-y-[-4px] transition-transform duration-300">
+                    <div class="w-24 h-24 rounded-full overflow-hidden mb-4 border-2 border-gray-100 dark:border-gray-700">
+                        <img class="w-full h-full object-cover"
+                             src="~/Content/Images/account2.png" />
+                    </div>
+                    <h4 class="text-lg font-bold text-heading-light dark:text-heading-dark mb-1">
+                        Nguyễn Quốc Huy
+                    </h4>
+                    <span class="text-primary text-sm font-medium mb-3">
+                        Thủ thư mượn – trả
+                    </span>
+                    <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
+                        Hỗ trợ sinh viên mượn – trả sách, xử lý gia hạn và theo dõi tình trạng tài liệu.
+                    </p>
+                </div>
+
+                <!-- Quản trị hệ thống -->
+                <div class="bg-card-light dark:bg-card-dark rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6 flex flex-col items-center text-center hover:translate-y-[-4px] transition-transform duration-300">
+                    <div class="w-24 h-24 rounded-full overflow-hidden mb-4 border-2 border-gray-100 dark:border-gray-700">
+                        <img class="w-full h-full object-cover"
+                             src="~/Content/Images/account3.png" />
+                    </div>
+                    <h4 class="text-lg font-bold text-heading-light dark:text-heading-dark mb-1">
+                        Phạm Đức Long
+                    </h4>
+                    <span class="text-primary text-sm font-medium mb-3">
+                        Quản trị hệ thống
+                    </span>
+                    <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
+                        Quản lý phần mềm LibriX, phân quyền người dùng và đảm bảo hệ thống hoạt động ổn định.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    
+</body>

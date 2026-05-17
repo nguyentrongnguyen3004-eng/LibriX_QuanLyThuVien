@@ -1,0 +1,225 @@
+﻿@model IEnumerable<QLTHUVIEN.Models.Documents>
+@{
+    ViewBag.Title = "Văn Bản & Biểu Mẫu";
+}
+<link href="https://fonts.googleapis.com" rel="preconnect" />
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined|Material+Icons+Round" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<script>
+    tailwind.config = {
+        darkMode: "class",
+        theme: {
+            extend: {
+                colors: {
+                    primary: "#10b981",
+                    secondary: "#3b82f6",
+                    danger: "#ef4444",
+                    "background-light": "#f3f4f6",
+                    "background-dark": "#0f172a",
+                    "surface-light": "#ffffff",
+                    "surface-dark": "#1e293b",
+                    "text-light": "#1f2937",
+                    "text-dark": "#f8fafc",
+                    "text-muted-light": "#6b7280",
+                    "text-muted-dark": "#94a3b8",
+                    "border-light": "#e5e7eb",
+                    "border-dark": "#334155",
+                },
+                fontFamily: {
+                    display: ["Inter", "sans-serif"],
+                    body: ["Inter", "sans-serif"],
+                },
+                borderRadius: {
+                    DEFAULT: "0.5rem",
+                    'xl': '0.75rem',
+                    '2xl': '1rem',
+                },
+                boxShadow: {
+                    'soft': '0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03)',
+                    'card': '0 0 0 1px rgba(0,0,0,0.03), 0 2px 8px rgba(0,0,0,0.04)',
+                }
+            },
+        },
+    };
+</script>
+<div class="space-y-6">
+
+    <div class="flex justify-between items-center">
+        <h1 class="text-3xl font-bold text-slate-800">Văn Bản & Biểu Mẫu</h1>
+    </div>
+
+    <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+                <thead class="bg-slate-50 text-slate-700 font-medium border-b border-slate-200">
+                    <tr>
+                        <th class="px-6 py-4">Tên tài liệu</th>
+                        <th class="px-6 py-4">Loại file</th>
+                        <th class="px-6 py-4">Ngày ban hành</th>
+                        <th class="px-6 py-4">Dung lượng</th>
+                        <th class="px-6 py-4 text-right">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    @if (!Model.Any())
+                    {
+                        <tr>
+                            <td colspan="5" class="text-center p-6 text-slate-500">Chưa có văn bản nào.</td>
+                        </tr>
+                    }
+                    else
+                    {
+                        foreach (var doc in Model)
+                        {
+                            <tr class="hover:bg-slate-50 transition-colors group">
+                                <td class="px-6 py-4 font-medium text-gray-900">
+                                    @doc.Title
+                                </td>
+
+                                <td class="px-6 py-4 text-gray-700">
+                                    @doc.Type
+                                </td>
+
+                                <td class="px-6 py-4 text-gray-600">
+                                    @(doc.Date?.ToString("dd/MM/yyyy"))
+                                </td>
+
+                                <td class="px-6 py-4 text-gray-600">
+                                    @doc.Size
+                                </td>
+
+                                <td class="px-6 py-4 text-center">
+                                    <a href="#"
+                                       class="inline-flex items-center justify-center w-9 h-9 rounded-lg
+                  text-blue-600 bg-blue-50
+                  hover:bg-blue-600 hover:text-white
+                  transition-all duration-200
+                  group-hover:scale-105"
+                                       title="Tải xuống">
+                                        <span class="material-icons-round text-base">
+                                            download
+                                        </span>
+                                    </a>
+                                </td>
+                            </tr>
+
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Phân trang client-side -->
+        <div class="px-4 py-3 border-t border-slate-200 flex items-center justify-between">
+            <p id="pageInfo" class="text-sm text-slate-500"></p>
+            <div id="pagination" class="inline-flex rounded-md shadow-sm"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const rows = Array.from(document.querySelectorAll('tbody tr'));
+    const rowsPerPage = 8;
+    let currentPage = 1;
+
+    function renderPagination(totalPages) {
+        const pagination = document.getElementById('pagination');
+        pagination.innerHTML = '';
+
+        // ===== FIRST PAGE <<
+        const firstBtn = createBtn('<<', () => {
+            currentPage = 1;
+            renderPage(currentPage);
+        });
+        pagination.appendChild(firstBtn);
+
+        // ===== PREV PAGE <
+        const prevBtn = createBtn('◀', () => {
+            if (currentPage > 1) {
+                currentPage--;
+                renderPage(currentPage);
+            }
+        });
+        pagination.appendChild(prevBtn);
+
+        // ===== PAGE NUMBERS
+        for (let i = 1; i <= totalPages; i++) {
+            const btn = document.createElement('button');
+            btn.innerText = i;
+            btn.dataset.page = i;
+            btn.className =
+                'page-btn px-3 py-2 border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition';
+
+            btn.onclick = () => {
+                currentPage = i;
+                renderPage(currentPage);
+            };
+
+            pagination.appendChild(btn);
+        }
+
+        // ===== NEXT PAGE >
+        const nextBtn = createBtn('▶', () => {
+            if (currentPage < totalPages) {
+                currentPage++;
+                renderPage(currentPage);
+            }
+        });
+        pagination.appendChild(nextBtn);
+
+        // ===== LAST PAGE >>
+        const lastBtn = createBtn('>>', () => {
+            currentPage = totalPages;
+            renderPage(currentPage);
+        });
+        pagination.appendChild(lastBtn);
+    }
+
+    function createBtn(text, action) {
+        const btn = document.createElement('button');
+        btn.innerHTML = text;
+        btn.className =
+            'px-3 py-2 min-w-[36px] flex items-center justify-center ' +
+            'border border-gray-300 dark:border-gray-600 ' +
+            'bg-white dark:bg-gray-800 ' +
+            'text-gray-600 dark:text-gray-300 ' +
+            'hover:bg-primary hover:text-white ' +
+            'rounded-lg shadow-sm transition-all duration-200';
+        btn.onclick = action;
+        return btn;
+    }
+
+    function renderPage(page) {
+        const start = (page - 1) * rowsPerPage;
+        const end = start + rowsPerPage;
+
+        rows.forEach((row, index) => {
+            row.style.display = index >= start && index < end ? '' : 'none';
+        });
+
+        const totalPages = Math.ceil(rows.length / rowsPerPage);
+        document.getElementById('pageInfo').innerText =
+            `Trang ${page}/${totalPages} — Hiển thị ${start + 1}–${Math.min(end, rows.length)} trong ${rows.length} tài liệu`;
+
+        // Reset page buttons
+        document.querySelectorAll('.page-btn').forEach(btn => {
+            btn.classList.remove('bg-primary', 'text-white');
+            btn.classList.add('bg-white', 'text-slate-700');
+        });
+
+        // Active page
+        const activeBtn = document.querySelector(`.page-btn[data-page="${page}"]`);
+        if (activeBtn) {
+            activeBtn.classList.remove('bg-white', 'text-slate-700');
+            activeBtn.classList.add('bg-primary', 'text-white');
+        }
+    }
+
+    // ===== INIT =====
+    const totalPages = Math.ceil(rows.length / rowsPerPage);
+    renderPagination(totalPages);
+    renderPage(currentPage);
+</script>
+

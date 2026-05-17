@@ -1,0 +1,598 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="QUANLYTHUVIENModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityType Name="CAPNHATTHONGTIN">
+    <Key>
+      <PropertyRef Name="MATAILIEU" />
+      <PropertyRef Name="MAMUA" />
+    </Key>
+    <Property Name="MATAILIEU" Type="String" MaxLength="10" FixedLength="true" Unicode="false" Nullable="false" />
+    <Property Name="MAMUA" Type="String" MaxLength="10" FixedLength="true" Unicode="false" Nullable="false" />
+    <Property Name="SOLUONG" Type="Int32" Nullable="false" />
+    <NavigationProperty Name="MUATAILIEUMOI" Relationship="Self.FK_CAPNHATT_CAPNHATTH_MUATAILI" FromRole="CAPNHATTHONGTIN" ToRole="MUATAILIEUMOI" />
+    <NavigationProperty Name="TAILIEU" Relationship="Self.FK_CAPNHATT_CAPNHATTH_TAILIEU" FromRole="CAPNHATTHONGTIN" ToRole="TAILIEU" />
+  </EntityType>
+  <EntityType Name="CHITIETDATTRUOC">
+    <Key>
+      <PropertyRef Name="MAMUON" />
+      <PropertyRef Name="MATAILIEU" />
+    </Key>
+    <Property Name="MAMUON" Type="String" MaxLength="15" FixedLength="true" Unicode="false" Nullable="false" />
+    <Property Name="MATAILIEU" Type="String" MaxLength="10" FixedLength="true" Unicode="false" Nullable="false" />
+    <Property Name="PHIMUON" Type="Single" />
+    <Property Name="SOLUONG" Type="Int32" />
+    <NavigationProperty Name="DATMUONTRUOC" Relationship="Self.FK_CHITIETD_CHITIETDA_DATMUONT" FromRole="CHITIETDATTRUOC" ToRole="DATMUONTRUOC" />
+    <NavigationProperty Name="TAILIEU" Relationship="Self.FK_CHITIETD_CHITIETDA_TAILIEU" FromRole="CHITIETDATTRUOC" ToRole="TAILIEU" />
+  </EntityType>
+  <EntityType Name="CHITIETPHIEUMUON">
+    <Key>
+      <PropertyRef Name="MAPHIEUMUON" />
+      <PropertyRef Name="MATAILIEU" />
+    </Key>
+    <Property Name="MAPHIEUMUON" Type="String" MaxLength="10" FixedLength="true" Unicode="false" Nullable="false" />
+    <Property Name="MATAILIEU" Type="String" MaxLength="10" FixedLength="true" Unicode="false" Nullable="false" />
+    <Property Name="PHIMUON" Type="Single" Nullable="false" />
+    <Property Name="SOLUONG" Type="Int32" Nullable="false" />
+    <NavigationProperty Name="PHIEUMUON" Relationship="Self.FK_CHITIETP_CHITIETPH_PHIEUMUO" FromRole="CHITIETPHIEUMUON" ToRole="PHIEUMUON" />
+    <NavigationProperty Name="TAILIEU" Relationship="Self.FK_CHITIETP_CHITIETPH_TAILIEU" FromRole="CHITIETPHIEUMUON" ToRole="TAILIEU" />
+  </EntityType>
+  <EntityType Name="DATMUONTRUOC">
+    <Key>
+      <PropertyRef Name="MAMUON" />
+    </Key>
+    <Property Name="MAMUON" Type="String" MaxLength="15" FixedLength="true" Unicode="false" Nullable="false" />
+    <Property Name="NGAYDAT" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="TRANGTHAI" Type="String" MaxLength="30" FixedLength="false" Unicode="true" />
+    <Property Name="HANLAYSACH" Type="DateTime" Precision="3" />
+    <Property Name="MASOTHE" Type="String" MaxLength="10" FixedLength="true" Unicode="false" />
+    <NavigationProperty Name="CHITIETDATTRUOC" Relationship="Self.FK_CHITIETD_CHITIETDA_DATMUONT" FromRole="DATMUONTRUOC" ToRole="CHITIETDATTRUOC" />
+    <NavigationProperty Name="THEBANDOC" Relationship="Self.FK_DATMUONTRUOC_THEBANDOC" FromRole="DATMUONTRUOC" ToRole="THEBANDOC" />
+  </EntityType>
+  <EntityType Name="DATPHONG">
+    <Key>
+      <PropertyRef Name="MADATPHONG" />
+    </Key>
+    <Property Name="MASOTHE" Type="String" MaxLength="10" FixedLength="true" Unicode="false" />
+    <Property Name="MADATPHONG" Type="String" MaxLength="10" FixedLength="true" Unicode="false" Nullable="false" />
+    <Property Name="NGAYDAT" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="THOIGIANBATDAU" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="THOIGIANKETTHUC" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="TRANGTHAI" Type="String" MaxLength="30" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="YEUCAU" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="MAPHONG" Type="String" MaxLength="10" FixedLength="true" Unicode="false" />
+    <NavigationProperty Name="PHONGHOC" Relationship="Self.FK_DATPHONG_PHONGHOC" FromRole="DATPHONG" ToRole="PHONGHOC" />
+    <NavigationProperty Name="THEBANDOC" Relationship="Self.FK_DATPHONG_THEBANDOC" FromRole="DATPHONG" ToRole="THEBANDOC" />
+    <NavigationProperty Name="PHONGHOC1" Relationship="Self.NHANPHONG" FromRole="DATPHONG" ToRole="PHONGHOC" />
+  </EntityType>
+  <EntityType Name="DOCGIA">
+    <Key>
+      <PropertyRef Name="MATHANHVIEN" />
+    </Key>
+    <Property Name="MATHANHVIEN" Type="String" MaxLength="13" FixedLength="true" Unicode="false" Nullable="false" />
+    <Property Name="TENTV" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="NGSINH" Type="DateTime" Precision="3" />
+    <Property Name="GIOITINH" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="NGHENGHIEP" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="SODIENTHOAI" Type="String" MaxLength="13" FixedLength="true" Unicode="false" />
+    <Property Name="TAIKHOAN" Type="String" MaxLength="25" FixedLength="true" Unicode="false" Nullable="false" />
+    <Property Name="MATKHAU" Type="String" MaxLength="20" FixedLength="true" Unicode="false" Nullable="false" />
+    <Property Name="VAITRO" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="DIACHI" Type="String" MaxLength="60" FixedLength="false" Unicode="true" />
+    <Property Name="TENTRUONG" Type="String" MaxLength="60" FixedLength="false" Unicode="true" />
+    <Property Name="KHOAHOC" Type="String" MaxLength="30" FixedLength="true" Unicode="false" />
+    <Property Name="EMAIL" Type="String" MaxLength="30" FixedLength="true" Unicode="false" />
+    <Property Name="GHICHU" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="THEBANDOC" Relationship="Self.FK_THEBANDO_SOHUU_DOCGIA" FromRole="DOCGIA" ToRole="THEBANDOC" />
+  </EntityType>
+  <EntityType Name="GIAHANTAILIEU">
+    <Key>
+      <PropertyRef Name="MAGIAHAN" />
+    </Key>
+    <Property Name="MAGIAHAN" Type="String" MaxLength="10" FixedLength="true" Unicode="false" Nullable="false" />
+    <Property Name="NGAYGIAHAN" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="HANMOI" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="TRANGTHAI" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="MAPHIEUMUON" Type="String" MaxLength="10" FixedLength="true" Unicode="false" />
+    <Property Name="YEUCAU" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="PHIEUMUON" Relationship="Self.FK_GIAHANTAILIEU_PHIEUMUON1" FromRole="GIAHANTAILIEU" ToRole="PHIEUMUON" />
+    <NavigationProperty Name="PHIEUMUON1" Relationship="Self.XULYGIAHAN" FromRole="GIAHANTAILIEU" ToRole="PHIEUMUON" />
+  </EntityType>
+  <EntityType Name="MUATAILIEUMOI">
+    <Key>
+      <PropertyRef Name="MAMUA" />
+    </Key>
+    <Property Name="MAMUA" Type="String" MaxLength="10" FixedLength="true" Unicode="false" Nullable="false" />
+    <Property Name="MANV" Type="String" MaxLength="10" FixedLength="true" Unicode="false" Nullable="false" />
+    <Property Name="NGAYMUA" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="NHAXUATBAN" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="TRANGTHAI" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <NavigationProperty Name="CAPNHATTHONGTIN" Relationship="Self.FK_CAPNHATT_CAPNHATTH_MUATAILI" FromRole="MUATAILIEUMOI" ToRole="CAPNHATTHONGTIN" />
+    <NavigationProperty Name="NHANVIEN" Relationship="Self.FK_MUATAILI_DUYETMUA_NHANVIEN" FromRole="MUATAILIEUMOI" ToRole="NHANVIEN" />
+  </EntityType>
+  <EntityType Name="NHANVIEN">
+    <Key>
+      <PropertyRef Name="MANV" />
+    </Key>
+    <Property Name="MANV" Type="String" MaxLength="10" FixedLength="true" Unicode="false" Nullable="false" />
+    <Property Name="NQL_NV" Type="String" MaxLength="10" FixedLength="true" Unicode="false" />
+    <Property Name="TENNV" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="NGSINH" Type="DateTime" Precision="3" />
+    <Property Name="GIOITINH" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+    <Property Name="EMAIL" Type="String" MaxLength="30" FixedLength="true" Unicode="false" />
+    <Property Name="SODIENTHOAI" Type="String" MaxLength="13" FixedLength="true" Unicode="false" />
+    <Property Name="VAITRO" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="DIACHI" Type="String" MaxLength="60" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="TAIKHOAN" Type="String" MaxLength="25" FixedLength="true" Unicode="false" Nullable="false" />
+    <Property Name="MATKHAU" Type="String" MaxLength="20" FixedLength="true" Unicode="false" Nullable="false" />
+    <NavigationProperty Name="MUATAILIEUMOI" Relationship="Self.FK_MUATAILI_DUYETMUA_NHANVIEN" FromRole="NHANVIEN" ToRole="MUATAILIEUMOI" />
+    <NavigationProperty Name="NHANVIEN1" Relationship="Self.FK_NHANVIEN____UOC_QU_NHANVIEN" FromRole="NHANVIEN" ToRole="NHANVIEN1" />
+    <NavigationProperty Name="NHANVIEN2" Relationship="Self.FK_NHANVIEN____UOC_QU_NHANVIEN" FromRole="NHANVIEN1" ToRole="NHANVIEN" />
+    <NavigationProperty Name="PHIEUMUON" Relationship="Self.FK_PHIEUMUO_LAPPHIEUM_NHANVIEN" FromRole="NHANVIEN" ToRole="PHIEUMUON" />
+    <NavigationProperty Name="PHIEUPHAT" Relationship="Self.FK_PHIEUPHA_LAPPHIEUP_NHANVIEN" FromRole="NHANVIEN" ToRole="PHIEUPHAT" />
+    <NavigationProperty Name="QUANLYTAILIEU" Relationship="Self.FK_QUANLYTA_QUANLYTAI_NHANVIEN" FromRole="NHANVIEN" ToRole="QUANLYTAILIEU" />
+    <NavigationProperty Name="THANHLYTAILIEU" Relationship="Self.FK_THANHLYT_LAP_NHANVIEN" FromRole="NHANVIEN" ToRole="THANHLYTAILIEU" />
+  </EntityType>
+  <EntityType Name="PHIEUMUON">
+    <Key>
+      <PropertyRef Name="MAPHIEUMUON" />
+    </Key>
+    <Property Name="MAPHIEUMUON" Type="String" MaxLength="10" FixedLength="true" Unicode="false" Nullable="false" />
+    <Property Name="MANV" Type="String" MaxLength="10" FixedLength="true" Unicode="false" />
+    <Property Name="MASOTHE" Type="String" MaxLength="10" FixedLength="true" Unicode="false" />
+    <Property Name="NGAYMUON" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="NGAYTRA" Type="DateTime" Nullable="false" Precision="3" />
+    <NavigationProperty Name="CHITIETPHIEUMUON" Relationship="Self.FK_CHITIETP_CHITIETPH_PHIEUMUO" FromRole="PHIEUMUON" ToRole="CHITIETPHIEUMUON" />
+    <NavigationProperty Name="GIAHANTAILIEU" Relationship="Self.FK_GIAHANTAILIEU_PHIEUMUON1" FromRole="PHIEUMUON" ToRole="GIAHANTAILIEU" />
+    <NavigationProperty Name="NHANVIEN" Relationship="Self.FK_PHIEUMUO_LAPPHIEUM_NHANVIEN" FromRole="PHIEUMUON" ToRole="NHANVIEN" />
+    <NavigationProperty Name="THEBANDOC" Relationship="Self.FK_PHIEUMUO_MUONTAILI_THEBANDO" FromRole="PHIEUMUON" ToRole="THEBANDOC" />
+    <NavigationProperty Name="PHIEUPHAT" Relationship="Self.FK_PHIEUPHA_XULYPHAT_PHIEUMUO" FromRole="PHIEUMUON" ToRole="PHIEUPHAT" />
+    <NavigationProperty Name="GIAHANTAILIEU1" Relationship="Self.XULYGIAHAN" FromRole="PHIEUMUON" ToRole="GIAHANTAILIEU" />
+  </EntityType>
+  <EntityType Name="PHIEUPHAT">
+    <Key>
+      <PropertyRef Name="MAPHIEUPHAT" />
+    </Key>
+    <Property Name="MAPHIEUPHAT" Type="String" MaxLength="10" FixedLength="true" Unicode="false" Nullable="false" />
+    <Property Name="MANV" Type="String" MaxLength="10" FixedLength="true" Unicode="false" Nullable="false" />
+    <Property Name="MAPHIEUMUON" Type="String" MaxLength="10" FixedLength="true" Unicode="false" Nullable="false" />
+    <Property Name="PHIPHAT" Type="Single" Nullable="false" />
+    <Property Name="LYDOPHAT" Type="String" MaxLength="300" FixedLength="false" Unicode="true" />
+    <Property Name="SACHTHAYTHE" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="TINHTRANGTAILIEU" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="LYDO" Type="String" MaxLength="300" FixedLength="false" Unicode="true" />
+    <Property Name="NGTAO" Type="DateTime" Precision="3" />
+    <Property Name="NGUOILAP" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="SOLAN" Type="Int32" />
+    <NavigationProperty Name="NHANVIEN" Relationship="Self.FK_PHIEUPHA_LAPPHIEUP_NHANVIEN" FromRole="PHIEUPHAT" ToRole="NHANVIEN" />
+    <NavigationProperty Name="PHIEUMUON" Relationship="Self.FK_PHIEUPHA_XULYPHAT_PHIEUMUO" FromRole="PHIEUPHAT" ToRole="PHIEUMUON" />
+  </EntityType>
+  <EntityType Name="PHONGHOC">
+    <Key>
+      <PropertyRef Name="MAPHONG" />
+    </Key>
+    <Property Name="MAPHONG" Type="String" MaxLength="10" FixedLength="true" Unicode="false" Nullable="false" />
+    <Property Name="TENPHONG" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="SUCCHUA" Type="Int32" Nullable="false" />
+    <Property Name="TRANGBI" Type="String" MaxLength="25" FixedLength="false" Unicode="true" />
+    <Property Name="TRANGTHAI" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="DATPHONG" Relationship="Self.FK_DATPHONG_PHONGHOC" FromRole="PHONGHOC" ToRole="DATPHONG" />
+    <NavigationProperty Name="DATPHONG1" Relationship="Self.NHANPHONG" FromRole="PHONGHOC" ToRole="DATPHONG" />
+  </EntityType>
+  <EntityType Name="QUANLYTAILIEU">
+    <Key>
+      <PropertyRef Name="MANV" />
+      <PropertyRef Name="MATAILIEU" />
+    </Key>
+    <Property Name="MANV" Type="String" MaxLength="10" FixedLength="true" Unicode="false" Nullable="false" />
+    <Property Name="MATAILIEU" Type="String" MaxLength="10" FixedLength="true" Unicode="false" Nullable="false" />
+    <Property Name="CHIPHI" Type="Single" Nullable="false" />
+    <NavigationProperty Name="NHANVIEN" Relationship="Self.FK_QUANLYTA_QUANLYTAI_NHANVIEN" FromRole="QUANLYTAILIEU" ToRole="NHANVIEN" />
+    <NavigationProperty Name="TAILIEU" Relationship="Self.FK_QUANLYTA_QUANLYTAI_TAILIEU" FromRole="QUANLYTAILIEU" ToRole="TAILIEU" />
+  </EntityType>
+  <EntityType Name="sysdiagrams">
+    <Key>
+      <PropertyRef Name="diagram_id" />
+    </Key>
+    <Property Name="name" Type="String" MaxLength="128" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="principal_id" Type="Int32" Nullable="false" />
+    <Property Name="diagram_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="version" Type="Int32" />
+    <Property Name="definition" Type="Binary" MaxLength="Max" FixedLength="false" />
+  </EntityType>
+  <EntityType Name="TAILIEU">
+    <Key>
+      <PropertyRef Name="MATAILIEU" />
+    </Key>
+    <Property Name="MATAILIEU" Type="String" MaxLength="10" FixedLength="true" Unicode="false" Nullable="false" />
+    <Property Name="TENSACH" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="NGONNGU" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="TINHTRANG" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="PHIMUON" Type="Single" />
+    <Property Name="THELOAI" Type="String" MaxLength="30" FixedLength="false" Unicode="true" />
+    <Property Name="TENTACGIA" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="NXB" Type="String" MaxLength="40" FixedLength="false" Unicode="true" />
+    <Property Name="SOLUONG" Type="Int32" />
+    <NavigationProperty Name="CAPNHATTHONGTIN" Relationship="Self.FK_CAPNHATT_CAPNHATTH_TAILIEU" FromRole="TAILIEU" ToRole="CAPNHATTHONGTIN" />
+    <NavigationProperty Name="CHITIETDATTRUOC" Relationship="Self.FK_CHITIETD_CHITIETDA_TAILIEU" FromRole="TAILIEU" ToRole="CHITIETDATTRUOC" />
+    <NavigationProperty Name="CHITIETPHIEUMUON" Relationship="Self.FK_CHITIETP_CHITIETPH_TAILIEU" FromRole="TAILIEU" ToRole="CHITIETPHIEUMUON" />
+    <NavigationProperty Name="QUANLYTAILIEU" Relationship="Self.FK_QUANLYTA_QUANLYTAI_TAILIEU" FromRole="TAILIEU" ToRole="QUANLYTAILIEU" />
+  </EntityType>
+  <EntityType Name="THANHLYTAILIEU">
+    <Key>
+      <PropertyRef Name="MAHOADON" />
+    </Key>
+    <Property Name="MAHOADON" Type="String" MaxLength="10" FixedLength="true" Unicode="false" Nullable="false" />
+    <Property Name="MANV" Type="String" MaxLength="10" FixedLength="true" Unicode="false" Nullable="false" />
+    <Property Name="NGAYTHANHLY" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="TRANGTHAI" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="GHICHU" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="NHANVIEN" Relationship="Self.FK_THANHLYT_LAP_NHANVIEN" FromRole="THANHLYTAILIEU" ToRole="NHANVIEN" />
+  </EntityType>
+  <EntityType Name="THEBANDOC">
+    <Key>
+      <PropertyRef Name="MASOTHE" />
+    </Key>
+    <Property Name="MASOTHE" Type="String" MaxLength="10" FixedLength="true" Unicode="false" Nullable="false" />
+    <Property Name="MATHANHVIEN" Type="String" MaxLength="13" FixedLength="true" Unicode="false" Nullable="false" />
+    <Property Name="TINHTRANGTHE" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="HANSUDUNG" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <NavigationProperty Name="DATMUONTRUOC" Relationship="Self.FK_DATMUONTRUOC_THEBANDOC" FromRole="THEBANDOC" ToRole="DATMUONTRUOC" />
+    <NavigationProperty Name="DATPHONG" Relationship="Self.FK_DATPHONG_THEBANDOC" FromRole="THEBANDOC" ToRole="DATPHONG" />
+    <NavigationProperty Name="DOCGIA" Relationship="Self.FK_THEBANDO_SOHUU_DOCGIA" FromRole="THEBANDOC" ToRole="DOCGIA" />
+    <NavigationProperty Name="PHIEUMUON" Relationship="Self.FK_PHIEUMUO_MUONTAILI_THEBANDO" FromRole="THEBANDOC" ToRole="PHIEUMUON" />
+  </EntityType>
+  <Association Name="FK_CAPNHATT_CAPNHATTH_MUATAILI">
+    <End Role="MUATAILIEUMOI" Type="Self.MUATAILIEUMOI" Multiplicity="1" />
+    <End Role="CAPNHATTHONGTIN" Type="Self.CAPNHATTHONGTIN" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="MUATAILIEUMOI">
+        <PropertyRef Name="MAMUA" />
+      </Principal>
+      <Dependent Role="CAPNHATTHONGTIN">
+        <PropertyRef Name="MAMUA" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_CAPNHATT_CAPNHATTH_TAILIEU">
+    <End Role="TAILIEU" Type="Self.TAILIEU" Multiplicity="1" />
+    <End Role="CAPNHATTHONGTIN" Type="Self.CAPNHATTHONGTIN" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="TAILIEU">
+        <PropertyRef Name="MATAILIEU" />
+      </Principal>
+      <Dependent Role="CAPNHATTHONGTIN">
+        <PropertyRef Name="MATAILIEU" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_CHITIETD_CHITIETDA_DATMUONT">
+    <End Role="DATMUONTRUOC" Type="Self.DATMUONTRUOC" Multiplicity="1" />
+    <End Role="CHITIETDATTRUOC" Type="Self.CHITIETDATTRUOC" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="DATMUONTRUOC">
+        <PropertyRef Name="MAMUON" />
+      </Principal>
+      <Dependent Role="CHITIETDATTRUOC">
+        <PropertyRef Name="MAMUON" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_CHITIETD_CHITIETDA_TAILIEU">
+    <End Role="TAILIEU" Type="Self.TAILIEU" Multiplicity="1" />
+    <End Role="CHITIETDATTRUOC" Type="Self.CHITIETDATTRUOC" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="TAILIEU">
+        <PropertyRef Name="MATAILIEU" />
+      </Principal>
+      <Dependent Role="CHITIETDATTRUOC">
+        <PropertyRef Name="MATAILIEU" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_CHITIETP_CHITIETPH_PHIEUMUO">
+    <End Role="PHIEUMUON" Type="Self.PHIEUMUON" Multiplicity="1" />
+    <End Role="CHITIETPHIEUMUON" Type="Self.CHITIETPHIEUMUON" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="PHIEUMUON">
+        <PropertyRef Name="MAPHIEUMUON" />
+      </Principal>
+      <Dependent Role="CHITIETPHIEUMUON">
+        <PropertyRef Name="MAPHIEUMUON" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_CHITIETP_CHITIETPH_TAILIEU">
+    <End Role="TAILIEU" Type="Self.TAILIEU" Multiplicity="1" />
+    <End Role="CHITIETPHIEUMUON" Type="Self.CHITIETPHIEUMUON" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="TAILIEU">
+        <PropertyRef Name="MATAILIEU" />
+      </Principal>
+      <Dependent Role="CHITIETPHIEUMUON">
+        <PropertyRef Name="MATAILIEU" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_DATMUONTRUOC_THEBANDOC">
+    <End Role="THEBANDOC" Type="Self.THEBANDOC" Multiplicity="0..1" />
+    <End Role="DATMUONTRUOC" Type="Self.DATMUONTRUOC" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="THEBANDOC">
+        <PropertyRef Name="MASOTHE" />
+      </Principal>
+      <Dependent Role="DATMUONTRUOC">
+        <PropertyRef Name="MASOTHE" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_DATPHONG_PHONGHOC">
+    <End Role="PHONGHOC" Type="Self.PHONGHOC" Multiplicity="0..1" />
+    <End Role="DATPHONG" Type="Self.DATPHONG" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="PHONGHOC">
+        <PropertyRef Name="MAPHONG" />
+      </Principal>
+      <Dependent Role="DATPHONG">
+        <PropertyRef Name="MAPHONG" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_DATPHONG_THEBANDOC">
+    <End Role="THEBANDOC" Type="Self.THEBANDOC" Multiplicity="0..1" />
+    <End Role="DATPHONG" Type="Self.DATPHONG" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="THEBANDOC">
+        <PropertyRef Name="MASOTHE" />
+      </Principal>
+      <Dependent Role="DATPHONG">
+        <PropertyRef Name="MASOTHE" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_THEBANDO_SOHUU_DOCGIA">
+    <End Role="DOCGIA" Type="Self.DOCGIA" Multiplicity="1" />
+    <End Role="THEBANDOC" Type="Self.THEBANDOC" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="DOCGIA">
+        <PropertyRef Name="MATHANHVIEN" />
+      </Principal>
+      <Dependent Role="THEBANDOC">
+        <PropertyRef Name="MATHANHVIEN" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_GIAHANTAILIEU_PHIEUMUON1">
+    <End Role="PHIEUMUON" Type="Self.PHIEUMUON" Multiplicity="0..1" />
+    <End Role="GIAHANTAILIEU" Type="Self.GIAHANTAILIEU" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="PHIEUMUON">
+        <PropertyRef Name="MAPHIEUMUON" />
+      </Principal>
+      <Dependent Role="GIAHANTAILIEU">
+        <PropertyRef Name="MAPHIEUMUON" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_MUATAILI_DUYETMUA_NHANVIEN">
+    <End Role="NHANVIEN" Type="Self.NHANVIEN" Multiplicity="1" />
+    <End Role="MUATAILIEUMOI" Type="Self.MUATAILIEUMOI" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="NHANVIEN">
+        <PropertyRef Name="MANV" />
+      </Principal>
+      <Dependent Role="MUATAILIEUMOI">
+        <PropertyRef Name="MANV" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_NHANVIEN____UOC_QU_NHANVIEN">
+    <End Role="NHANVIEN" Type="Self.NHANVIEN" Multiplicity="0..1" />
+    <End Role="NHANVIEN1" Type="Self.NHANVIEN" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="NHANVIEN">
+        <PropertyRef Name="MANV" />
+      </Principal>
+      <Dependent Role="NHANVIEN1">
+        <PropertyRef Name="NQL_NV" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_PHIEUMUO_LAPPHIEUM_NHANVIEN">
+    <End Role="NHANVIEN" Type="Self.NHANVIEN" Multiplicity="0..1" />
+    <End Role="PHIEUMUON" Type="Self.PHIEUMUON" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="NHANVIEN">
+        <PropertyRef Name="MANV" />
+      </Principal>
+      <Dependent Role="PHIEUMUON">
+        <PropertyRef Name="MANV" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_PHIEUPHA_LAPPHIEUP_NHANVIEN">
+    <End Role="NHANVIEN" Type="Self.NHANVIEN" Multiplicity="1" />
+    <End Role="PHIEUPHAT" Type="Self.PHIEUPHAT" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="NHANVIEN">
+        <PropertyRef Name="MANV" />
+      </Principal>
+      <Dependent Role="PHIEUPHAT">
+        <PropertyRef Name="MANV" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_QUANLYTA_QUANLYTAI_NHANVIEN">
+    <End Role="NHANVIEN" Type="Self.NHANVIEN" Multiplicity="1" />
+    <End Role="QUANLYTAILIEU" Type="Self.QUANLYTAILIEU" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="NHANVIEN">
+        <PropertyRef Name="MANV" />
+      </Principal>
+      <Dependent Role="QUANLYTAILIEU">
+        <PropertyRef Name="MANV" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_THANHLYT_LAP_NHANVIEN">
+    <End Role="NHANVIEN" Type="Self.NHANVIEN" Multiplicity="1" />
+    <End Role="THANHLYTAILIEU" Type="Self.THANHLYTAILIEU" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="NHANVIEN">
+        <PropertyRef Name="MANV" />
+      </Principal>
+      <Dependent Role="THANHLYTAILIEU">
+        <PropertyRef Name="MANV" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_PHIEUMUO_MUONTAILI_THEBANDO">
+    <End Role="THEBANDOC" Type="Self.THEBANDOC" Multiplicity="0..1" />
+    <End Role="PHIEUMUON" Type="Self.PHIEUMUON" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="THEBANDOC">
+        <PropertyRef Name="MASOTHE" />
+      </Principal>
+      <Dependent Role="PHIEUMUON">
+        <PropertyRef Name="MASOTHE" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_PHIEUPHA_XULYPHAT_PHIEUMUO">
+    <End Role="PHIEUMUON" Type="Self.PHIEUMUON" Multiplicity="1" />
+    <End Role="PHIEUPHAT" Type="Self.PHIEUPHAT" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="PHIEUMUON">
+        <PropertyRef Name="MAPHIEUMUON" />
+      </Principal>
+      <Dependent Role="PHIEUPHAT">
+        <PropertyRef Name="MAPHIEUMUON" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_QUANLYTA_QUANLYTAI_TAILIEU">
+    <End Role="TAILIEU" Type="Self.TAILIEU" Multiplicity="1" />
+    <End Role="QUANLYTAILIEU" Type="Self.QUANLYTAILIEU" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="TAILIEU">
+        <PropertyRef Name="MATAILIEU" />
+      </Principal>
+      <Dependent Role="QUANLYTAILIEU">
+        <PropertyRef Name="MATAILIEU" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="NHANPHONG">
+    <End Role="DATPHONG" Type="Self.DATPHONG" Multiplicity="*" />
+    <End Role="PHONGHOC" Type="Self.PHONGHOC" Multiplicity="*" />
+  </Association>
+  <Association Name="XULYGIAHAN">
+    <End Role="GIAHANTAILIEU" Type="Self.GIAHANTAILIEU" Multiplicity="*" />
+    <End Role="PHIEUMUON" Type="Self.PHIEUMUON" Multiplicity="*" />
+  </Association>
+  <EntityContainer Name="QUANLYTHUVIENEntities" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="CAPNHATTHONGTIN" EntityType="Self.CAPNHATTHONGTIN" />
+    <EntitySet Name="CHITIETDATTRUOC" EntityType="Self.CHITIETDATTRUOC" />
+    <EntitySet Name="CHITIETPHIEUMUON" EntityType="Self.CHITIETPHIEUMUON" />
+    <EntitySet Name="DATMUONTRUOC" EntityType="Self.DATMUONTRUOC" />
+    <EntitySet Name="DATPHONG" EntityType="Self.DATPHONG" />
+    <EntitySet Name="DOCGIA" EntityType="Self.DOCGIA" />
+    <EntitySet Name="GIAHANTAILIEU" EntityType="Self.GIAHANTAILIEU" />
+    <EntitySet Name="MUATAILIEUMOI" EntityType="Self.MUATAILIEUMOI" />
+    <EntitySet Name="NHANVIEN" EntityType="Self.NHANVIEN" />
+    <EntitySet Name="PHIEUMUON" EntityType="Self.PHIEUMUON" />
+    <EntitySet Name="PHIEUPHAT" EntityType="Self.PHIEUPHAT" />
+    <EntitySet Name="PHONGHOC" EntityType="Self.PHONGHOC" />
+    <EntitySet Name="QUANLYTAILIEU" EntityType="Self.QUANLYTAILIEU" />
+    <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" />
+    <EntitySet Name="TAILIEU" EntityType="Self.TAILIEU" />
+    <EntitySet Name="THANHLYTAILIEU" EntityType="Self.THANHLYTAILIEU" />
+    <EntitySet Name="THEBANDOC" EntityType="Self.THEBANDOC" />
+    <AssociationSet Name="FK_CAPNHATT_CAPNHATTH_MUATAILI" Association="Self.FK_CAPNHATT_CAPNHATTH_MUATAILI">
+      <End Role="MUATAILIEUMOI" EntitySet="MUATAILIEUMOI" />
+      <End Role="CAPNHATTHONGTIN" EntitySet="CAPNHATTHONGTIN" />
+    </AssociationSet>
+    <AssociationSet Name="FK_CAPNHATT_CAPNHATTH_TAILIEU" Association="Self.FK_CAPNHATT_CAPNHATTH_TAILIEU">
+      <End Role="TAILIEU" EntitySet="TAILIEU" />
+      <End Role="CAPNHATTHONGTIN" EntitySet="CAPNHATTHONGTIN" />
+    </AssociationSet>
+    <AssociationSet Name="FK_CHITIETD_CHITIETDA_DATMUONT" Association="Self.FK_CHITIETD_CHITIETDA_DATMUONT">
+      <End Role="DATMUONTRUOC" EntitySet="DATMUONTRUOC" />
+      <End Role="CHITIETDATTRUOC" EntitySet="CHITIETDATTRUOC" />
+    </AssociationSet>
+    <AssociationSet Name="FK_CHITIETD_CHITIETDA_TAILIEU" Association="Self.FK_CHITIETD_CHITIETDA_TAILIEU">
+      <End Role="TAILIEU" EntitySet="TAILIEU" />
+      <End Role="CHITIETDATTRUOC" EntitySet="CHITIETDATTRUOC" />
+    </AssociationSet>
+    <AssociationSet Name="FK_CHITIETP_CHITIETPH_PHIEUMUO" Association="Self.FK_CHITIETP_CHITIETPH_PHIEUMUO">
+      <End Role="PHIEUMUON" EntitySet="PHIEUMUON" />
+      <End Role="CHITIETPHIEUMUON" EntitySet="CHITIETPHIEUMUON" />
+    </AssociationSet>
+    <AssociationSet Name="FK_CHITIETP_CHITIETPH_TAILIEU" Association="Self.FK_CHITIETP_CHITIETPH_TAILIEU">
+      <End Role="TAILIEU" EntitySet="TAILIEU" />
+      <End Role="CHITIETPHIEUMUON" EntitySet="CHITIETPHIEUMUON" />
+    </AssociationSet>
+    <AssociationSet Name="FK_DATMUONTRUOC_THEBANDOC" Association="Self.FK_DATMUONTRUOC_THEBANDOC">
+      <End Role="THEBANDOC" EntitySet="THEBANDOC" />
+      <End Role="DATMUONTRUOC" EntitySet="DATMUONTRUOC" />
+    </AssociationSet>
+    <AssociationSet Name="FK_DATPHONG_PHONGHOC" Association="Self.FK_DATPHONG_PHONGHOC">
+      <End Role="PHONGHOC" EntitySet="PHONGHOC" />
+      <End Role="DATPHONG" EntitySet="DATPHONG" />
+    </AssociationSet>
+    <AssociationSet Name="FK_DATPHONG_THEBANDOC" Association="Self.FK_DATPHONG_THEBANDOC">
+      <End Role="THEBANDOC" EntitySet="THEBANDOC" />
+      <End Role="DATPHONG" EntitySet="DATPHONG" />
+    </AssociationSet>
+    <AssociationSet Name="FK_THEBANDO_SOHUU_DOCGIA" Association="Self.FK_THEBANDO_SOHUU_DOCGIA">
+      <End Role="DOCGIA" EntitySet="DOCGIA" />
+      <End Role="THEBANDOC" EntitySet="THEBANDOC" />
+    </AssociationSet>
+    <AssociationSet Name="FK_GIAHANTAILIEU_PHIEUMUON1" Association="Self.FK_GIAHANTAILIEU_PHIEUMUON1">
+      <End Role="PHIEUMUON" EntitySet="PHIEUMUON" />
+      <End Role="GIAHANTAILIEU" EntitySet="GIAHANTAILIEU" />
+    </AssociationSet>
+    <AssociationSet Name="FK_MUATAILI_DUYETMUA_NHANVIEN" Association="Self.FK_MUATAILI_DUYETMUA_NHANVIEN">
+      <End Role="NHANVIEN" EntitySet="NHANVIEN" />
+      <End Role="MUATAILIEUMOI" EntitySet="MUATAILIEUMOI" />
+    </AssociationSet>
+    <AssociationSet Name="FK_NHANVIEN____UOC_QU_NHANVIEN" Association="Self.FK_NHANVIEN____UOC_QU_NHANVIEN">
+      <End Role="NHANVIEN" EntitySet="NHANVIEN" />
+      <End Role="NHANVIEN1" EntitySet="NHANVIEN" />
+    </AssociationSet>
+    <AssociationSet Name="FK_PHIEUMUO_LAPPHIEUM_NHANVIEN" Association="Self.FK_PHIEUMUO_LAPPHIEUM_NHANVIEN">
+      <End Role="NHANVIEN" EntitySet="NHANVIEN" />
+      <End Role="PHIEUMUON" EntitySet="PHIEUMUON" />
+    </AssociationSet>
+    <AssociationSet Name="FK_PHIEUPHA_LAPPHIEUP_NHANVIEN" Association="Self.FK_PHIEUPHA_LAPPHIEUP_NHANVIEN">
+      <End Role="NHANVIEN" EntitySet="NHANVIEN" />
+      <End Role="PHIEUPHAT" EntitySet="PHIEUPHAT" />
+    </AssociationSet>
+    <AssociationSet Name="FK_QUANLYTA_QUANLYTAI_NHANVIEN" Association="Self.FK_QUANLYTA_QUANLYTAI_NHANVIEN">
+      <End Role="NHANVIEN" EntitySet="NHANVIEN" />
+      <End Role="QUANLYTAILIEU" EntitySet="QUANLYTAILIEU" />
+    </AssociationSet>
+    <AssociationSet Name="FK_THANHLYT_LAP_NHANVIEN" Association="Self.FK_THANHLYT_LAP_NHANVIEN">
+      <End Role="NHANVIEN" EntitySet="NHANVIEN" />
+      <End Role="THANHLYTAILIEU" EntitySet="THANHLYTAILIEU" />
+    </AssociationSet>
+    <AssociationSet Name="FK_PHIEUMUO_MUONTAILI_THEBANDO" Association="Self.FK_PHIEUMUO_MUONTAILI_THEBANDO">
+      <End Role="THEBANDOC" EntitySet="THEBANDOC" />
+      <End Role="PHIEUMUON" EntitySet="PHIEUMUON" />
+    </AssociationSet>
+    <AssociationSet Name="FK_PHIEUPHA_XULYPHAT_PHIEUMUO" Association="Self.FK_PHIEUPHA_XULYPHAT_PHIEUMUO">
+      <End Role="PHIEUMUON" EntitySet="PHIEUMUON" />
+      <End Role="PHIEUPHAT" EntitySet="PHIEUPHAT" />
+    </AssociationSet>
+    <AssociationSet Name="FK_QUANLYTA_QUANLYTAI_TAILIEU" Association="Self.FK_QUANLYTA_QUANLYTAI_TAILIEU">
+      <End Role="TAILIEU" EntitySet="TAILIEU" />
+      <End Role="QUANLYTAILIEU" EntitySet="QUANLYTAILIEU" />
+    </AssociationSet>
+    <AssociationSet Name="NHANPHONG" Association="Self.NHANPHONG">
+      <End Role="DATPHONG" EntitySet="DATPHONG" />
+      <End Role="PHONGHOC" EntitySet="PHONGHOC" />
+    </AssociationSet>
+    <AssociationSet Name="XULYGIAHAN" Association="Self.XULYGIAHAN">
+      <End Role="GIAHANTAILIEU" EntitySet="GIAHANTAILIEU" />
+      <End Role="PHIEUMUON" EntitySet="PHIEUMUON" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>

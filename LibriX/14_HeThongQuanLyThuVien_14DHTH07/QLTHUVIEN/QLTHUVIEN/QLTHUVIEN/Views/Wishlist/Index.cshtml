@@ -1,0 +1,47 @@
+﻿@model List<QLTHUVIEN.Models.Books>
+
+<h1>Sách yêu thích</h1>
+
+@if (!Model.Any())
+{
+    <p>Danh sách yêu thích trống.</p>
+}
+else
+{
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        @foreach (var book in Model)
+        {
+            <div class="border p-4 rounded-lg shadow-sm bg-white">
+                <img src="/Content/Images/@book.CoverUrl" class="w-full h-48 object-cover mb-2 rounded" />
+                <h3 class="font-bold">@book.Title</h3>
+                <p class="text-sm text-slate-500">@book.Author</p>
+                <button class="bg-red-500 text-white px-3 py-1 rounded mt-2"
+                        onclick="toggleWishlist(@book.Id, this)">
+                    Xóa khỏi yêu thích
+                </button>
+            </div>
+        }
+    </div>
+}
+
+<script>
+function toggleWishlist(bookId, btn) {
+    fetch('@Url.Action("Toggle", "Wishlist")', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'RequestVerificationToken': document.querySelector('input[name="__RequestVerificationToken"]').value
+        },
+        body: JSON.stringify({ bookId: bookId })
+    })
+    .then(res => res.json())
+    .then(data => {
+        if(data.success){
+            btn.closest('div').remove(); 
+        } else {
+            alert(data.message);
+        }
+    });
+}
+</script>
+

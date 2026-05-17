@@ -1,0 +1,38 @@
+﻿
+@model QLTHUVIEN.Models.DigitalResources
+@{
+    ViewBag.Title = "Thêm Tài Nguyên Số";
+}
+
+<div class="max-w-3xl mx-auto bg-white p-8 rounded-xl shadow-sm">
+    <h1 class="text-2xl font-bold mb-6">Thêm mới tài nguyên số</h1>
+
+    @using (Html.BeginForm("Create", "DigitalResources", FormMethod.Post, new { @class = "space-y-4" }))
+    {
+        @Html.AntiForgeryToken()
+
+        <div>
+            <label class="block mb-1 font-medium">Tên tài nguyên</label>
+            @Html.TextBoxFor(m => m.Title, new { @class = "w-full border rounded p-2" })
+            @Html.ValidationMessageFor(m => m.Title, "", new { @class = "text-red-500 text-sm" })
+        </div>
+
+        <div>
+            <label class="block mb-1 font-medium">Loại</label>
+            @Html.TextBoxFor(m => m.Type, new { @class = "w-full border rounded p-2" })
+        </div>
+
+        <div>
+            <label class="block mb-1 font-medium">URL truy cập</label>
+            @Html.TextBoxFor(m => m.Url, new { @class = "w-full border rounded p-2" })
+        </div>
+
+        <div>
+            <label class="block mb-1 font-medium">Quyền truy cập</label>
+            @Html.DropDownListFor(m => m.Access, new SelectList(new[] { "Free", "Premium" }), "Chọn quyền", new { @class = "w-full border rounded p-2" })
+        </div>
+
+        <button type="submit" class="bg-emerald-600 text-white px-4 py-2 rounded-lg hover:bg-emerald-700">Lưu</button>
+        <a href="@Url.Action("Index")" class="ml-2 text-slate-600 hover:underline">Hủy</a>
+    }
+</div>

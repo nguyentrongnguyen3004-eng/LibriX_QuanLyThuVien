@@ -1,0 +1,133 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\New folder\\VISUAL CODE\\TR\u1ECCNG NGUY\u00CAN_14DHTH05_HK5\\L\u1EACP TR\u00CCNH WEB\\14_HeThongQuanLyThuVien_14DHTH07\\14_HeThongQuanLyThuVien_14DHTH07\\QLTHUVIEN\\QLTHUVIEN\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{32B98A96-77AC-409E-92A0-9FDB0ADEEF88}|QLTHUVIEN\\QLTHUVIEN.csproj|d:\\new folder\\visual code\\tr\u1ECDng nguy\u00EAn_14dhth05_hk5\\l\u1EADp tr\u00ECnh web\\14_hethongquanlythuvien_14dhth07\\14_hethongquanlythuvien_14dhth07\\qlthuvien\\qlthuvien\\qlthuvien\\models\\bookdetailviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{32B98A96-77AC-409E-92A0-9FDB0ADEEF88}|QLTHUVIEN\\QLTHUVIEN.csproj|solutionrelative:qlthuvien\\models\\bookdetailviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{32B98A96-77AC-409E-92A0-9FDB0ADEEF88}|QLTHUVIEN\\QLTHUVIEN.csproj|D:\\New folder\\VISUAL CODE\\TR\u1ECCNG NGUY\u00CAN_14DHTH05_HK5\\L\u1EACP TR\u00CCNH WEB\\14_HeThongQuanLyThuVien_14DHTH07\\14_HeThongQuanLyThuVien_14DHTH07\\QLTHUVIEN\\QLTHUVIEN\\qlthuvien\\controllers\\bookscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{32B98A96-77AC-409E-92A0-9FDB0ADEEF88}|QLTHUVIEN\\QLTHUVIEN.csproj|solutionrelative:qlthuvien\\controllers\\bookscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{32B98A96-77AC-409E-92A0-9FDB0ADEEF88}|QLTHUVIEN\\QLTHUVIEN.csproj|D:\\New folder\\VISUAL CODE\\TR\u1ECCNG NGUY\u00CAN_14DHTH05_HK5\\L\u1EACP TR\u00CCNH WEB\\14_HeThongQuanLyThuVien_14DHTH07\\14_HeThongQuanLyThuVien_14DHTH07\\QLTHUVIEN\\QLTHUVIEN\\qlthuvien\\views\\books\\detail.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{32B98A96-77AC-409E-92A0-9FDB0ADEEF88}|QLTHUVIEN\\QLTHUVIEN.csproj|solutionrelative:qlthuvien\\views\\books\\detail.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{32B98A96-77AC-409E-92A0-9FDB0ADEEF88}|QLTHUVIEN\\QLTHUVIEN.csproj|D:\\New folder\\VISUAL CODE\\TR\u1ECCNG NGUY\u00CAN_14DHTH05_HK5\\L\u1EACP TR\u00CCNH WEB\\14_HeThongQuanLyThuVien_14DHTH07\\14_HeThongQuanLyThuVien_14DHTH07\\QLTHUVIEN\\QLTHUVIEN\\qlthuvien\\views\\digitalresources\\indexupdate.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{32B98A96-77AC-409E-92A0-9FDB0ADEEF88}|QLTHUVIEN\\QLTHUVIEN.csproj|solutionrelative:qlthuvien\\views\\digitalresources\\indexupdate.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{32B98A96-77AC-409E-92A0-9FDB0ADEEF88}|QLTHUVIEN\\QLTHUVIEN.csproj|D:\\New folder\\VISUAL CODE\\TR\u1ECCNG NGUY\u00CAN_14DHTH05_HK5\\L\u1EACP TR\u00CCNH WEB\\14_HeThongQuanLyThuVien_14DHTH07\\14_HeThongQuanLyThuVien_14DHTH07\\QLTHUVIEN\\QLTHUVIEN\\qlthuvien\\views\\documents\\indexupdate.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{32B98A96-77AC-409E-92A0-9FDB0ADEEF88}|QLTHUVIEN\\QLTHUVIEN.csproj|solutionrelative:qlthuvien\\views\\documents\\indexupdate.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{32B98A96-77AC-409E-92A0-9FDB0ADEEF88}|QLTHUVIEN\\QLTHUVIEN.csproj|D:\\New folder\\VISUAL CODE\\TR\u1ECCNG NGUY\u00CAN_14DHTH05_HK5\\L\u1EACP TR\u00CCNH WEB\\14_HeThongQuanLyThuVien_14DHTH07\\14_HeThongQuanLyThuVien_14DHTH07\\QLTHUVIEN\\QLTHUVIEN\\qlthuvien\\controllers\\documentscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{32B98A96-77AC-409E-92A0-9FDB0ADEEF88}|QLTHUVIEN\\QLTHUVIEN.csproj|solutionrelative:qlthuvien\\controllers\\documentscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{32B98A96-77AC-409E-92A0-9FDB0ADEEF88}|QLTHUVIEN\\QLTHUVIEN.csproj|D:\\New folder\\VISUAL CODE\\TR\u1ECCNG NGUY\u00CAN_14DHTH05_HK5\\L\u1EACP TR\u00CCNH WEB\\14_HeThongQuanLyThuVien_14DHTH07\\14_HeThongQuanLyThuVien_14DHTH07\\QLTHUVIEN\\QLTHUVIEN\\qlthuvien\\web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
+      "RelativeMoniker": "D:0:0:{32B98A96-77AC-409E-92A0-9FDB0ADEEF88}|QLTHUVIEN\\QLTHUVIEN.csproj|solutionrelative:qlthuvien\\web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 5,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "DocumentsController.cs",
+              "DocumentMoniker": "D:\\New folder\\VISUAL CODE\\TR\u1ECCNG NGUY\u00CAN_14DHTH05_HK5\\L\u1EACP TR\u00CCNH WEB\\14_HeThongQuanLyThuVien_14DHTH07\\14_HeThongQuanLyThuVien_14DHTH07\\QLTHUVIEN\\QLTHUVIEN\\QLTHUVIEN\\Controllers\\DocumentsController.cs",
+              "RelativeDocumentMoniker": "QLTHUVIEN\\Controllers\\DocumentsController.cs",
+              "ToolTip": "D:\\New folder\\VISUAL CODE\\TR\u1ECCNG NGUY\u00CAN_14DHTH05_HK5\\L\u1EACP TR\u00CCNH WEB\\14_HeThongQuanLyThuVien_14DHTH07\\14_HeThongQuanLyThuVien_14DHTH07\\QLTHUVIEN\\QLTHUVIEN\\QLTHUVIEN\\Controllers\\DocumentsController.cs",
+              "RelativeToolTip": "QLTHUVIEN\\Controllers\\DocumentsController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-15T13:16:03.39Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "IndexUpdate.cshtml",
+              "DocumentMoniker": "D:\\New folder\\VISUAL CODE\\TR\u1ECCNG NGUY\u00CAN_14DHTH05_HK5\\L\u1EACP TR\u00CCNH WEB\\14_HeThongQuanLyThuVien_14DHTH07\\14_HeThongQuanLyThuVien_14DHTH07\\QLTHUVIEN\\QLTHUVIEN\\QLTHUVIEN\\Views\\Documents\\IndexUpdate.cshtml",
+              "RelativeDocumentMoniker": "QLTHUVIEN\\Views\\Documents\\IndexUpdate.cshtml",
+              "ToolTip": "D:\\New folder\\VISUAL CODE\\TR\u1ECCNG NGUY\u00CAN_14DHTH05_HK5\\L\u1EACP TR\u00CCNH WEB\\14_HeThongQuanLyThuVien_14DHTH07\\14_HeThongQuanLyThuVien_14DHTH07\\QLTHUVIEN\\QLTHUVIEN\\QLTHUVIEN\\Views\\Documents\\IndexUpdate.cshtml",
+              "RelativeToolTip": "QLTHUVIEN\\Views\\Documents\\IndexUpdate.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-15T13:15:11.511Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "IndexUpdate.cshtml",
+              "DocumentMoniker": "D:\\New folder\\VISUAL CODE\\TR\u1ECCNG NGUY\u00CAN_14DHTH05_HK5\\L\u1EACP TR\u00CCNH WEB\\14_HeThongQuanLyThuVien_14DHTH07\\14_HeThongQuanLyThuVien_14DHTH07\\QLTHUVIEN\\QLTHUVIEN\\QLTHUVIEN\\Views\\DigitalResources\\IndexUpdate.cshtml",
+              "RelativeDocumentMoniker": "QLTHUVIEN\\Views\\DigitalResources\\IndexUpdate.cshtml",
+              "ToolTip": "D:\\New folder\\VISUAL CODE\\TR\u1ECCNG NGUY\u00CAN_14DHTH05_HK5\\L\u1EACP TR\u00CCNH WEB\\14_HeThongQuanLyThuVien_14DHTH07\\14_HeThongQuanLyThuVien_14DHTH07\\QLTHUVIEN\\QLTHUVIEN\\QLTHUVIEN\\Views\\DigitalResources\\IndexUpdate.cshtml",
+              "RelativeToolTip": "QLTHUVIEN\\Views\\DigitalResources\\IndexUpdate.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-15T13:15:04.213Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Detail.cshtml",
+              "DocumentMoniker": "D:\\New folder\\VISUAL CODE\\TR\u1ECCNG NGUY\u00CAN_14DHTH05_HK5\\L\u1EACP TR\u00CCNH WEB\\14_HeThongQuanLyThuVien_14DHTH07\\14_HeThongQuanLyThuVien_14DHTH07\\QLTHUVIEN\\QLTHUVIEN\\QLTHUVIEN\\Views\\Books\\Detail.cshtml",
+              "RelativeDocumentMoniker": "QLTHUVIEN\\Views\\Books\\Detail.cshtml",
+              "ToolTip": "D:\\New folder\\VISUAL CODE\\TR\u1ECCNG NGUY\u00CAN_14DHTH05_HK5\\L\u1EACP TR\u00CCNH WEB\\14_HeThongQuanLyThuVien_14DHTH07\\14_HeThongQuanLyThuVien_14DHTH07\\QLTHUVIEN\\QLTHUVIEN\\QLTHUVIEN\\Views\\Books\\Detail.cshtml",
+              "RelativeToolTip": "QLTHUVIEN\\Views\\Books\\Detail.cshtml",
+              "ViewState": "AgIAAOQAAAAAAAAAAAAAAP0AAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-15T12:55:59.043Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "BooksController.cs",
+              "DocumentMoniker": "D:\\New folder\\VISUAL CODE\\TR\u1ECCNG NGUY\u00CAN_14DHTH05_HK5\\L\u1EACP TR\u00CCNH WEB\\14_HeThongQuanLyThuVien_14DHTH07\\14_HeThongQuanLyThuVien_14DHTH07\\QLTHUVIEN\\QLTHUVIEN\\QLTHUVIEN\\Controllers\\BooksController.cs",
+              "RelativeDocumentMoniker": "QLTHUVIEN\\Controllers\\BooksController.cs",
+              "ToolTip": "D:\\New folder\\VISUAL CODE\\TR\u1ECCNG NGUY\u00CAN_14DHTH05_HK5\\L\u1EACP TR\u00CCNH WEB\\14_HeThongQuanLyThuVien_14DHTH07\\14_HeThongQuanLyThuVien_14DHTH07\\QLTHUVIEN\\QLTHUVIEN\\QLTHUVIEN\\Controllers\\BooksController.cs",
+              "RelativeToolTip": "QLTHUVIEN\\Controllers\\BooksController.cs",
+              "ViewState": "AgIAAK4AAAAAAAAAAAAjwMQAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-15T12:55:54.946Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "BookDetailViewModel.cs",
+              "DocumentMoniker": "D:\\New folder\\VISUAL CODE\\TR\u1ECCNG NGUY\u00CAN_14DHTH05_HK5\\L\u1EACP TR\u00CCNH WEB\\14_HeThongQuanLyThuVien_14DHTH07\\14_HeThongQuanLyThuVien_14DHTH07\\QLTHUVIEN\\QLTHUVIEN\\QLTHUVIEN\\Models\\BookDetailViewModel.cs",
+              "RelativeDocumentMoniker": "QLTHUVIEN\\Models\\BookDetailViewModel.cs",
+              "ToolTip": "D:\\New folder\\VISUAL CODE\\TR\u1ECCNG NGUY\u00CAN_14DHTH05_HK5\\L\u1EACP TR\u00CCNH WEB\\14_HeThongQuanLyThuVien_14DHTH07\\14_HeThongQuanLyThuVien_14DHTH07\\QLTHUVIEN\\QLTHUVIEN\\QLTHUVIEN\\Models\\BookDetailViewModel.cs",
+              "RelativeToolTip": "QLTHUVIEN\\Models\\BookDetailViewModel.cs",
+              "ViewState": "AgIAAA8AAAAAAAAAAAAuwBgAAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-15T12:55:48.802Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Web.config",
+              "DocumentMoniker": "D:\\New folder\\VISUAL CODE\\TR\u1ECCNG NGUY\u00CAN_14DHTH05_HK5\\L\u1EACP TR\u00CCNH WEB\\14_HeThongQuanLyThuVien_14DHTH07\\14_HeThongQuanLyThuVien_14DHTH07\\QLTHUVIEN\\QLTHUVIEN\\QLTHUVIEN\\Web.config",
+              "RelativeDocumentMoniker": "QLTHUVIEN\\Web.config",
+              "ToolTip": "D:\\New folder\\VISUAL CODE\\TR\u1ECCNG NGUY\u00CAN_14DHTH05_HK5\\L\u1EACP TR\u00CCNH WEB\\14_HeThongQuanLyThuVien_14DHTH07\\14_HeThongQuanLyThuVien_14DHTH07\\QLTHUVIEN\\QLTHUVIEN\\QLTHUVIEN\\Web.config",
+              "RelativeToolTip": "QLTHUVIEN\\Web.config",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000601|",
+              "WhenOpened": "2025-12-17T13:18:24.492Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

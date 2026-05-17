@@ -1,0 +1,230 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="QUANLYTHUVIENModelStoreContainer" CdmEntityContainer="QUANLYTHUVIENEntities">
+    <EntitySetMapping Name="CAPNHATTHONGTIN">
+      <EntityTypeMapping TypeName="QUANLYTHUVIENModel.CAPNHATTHONGTIN">
+        <MappingFragment StoreEntitySet="CAPNHATTHONGTIN">
+          <ScalarProperty Name="MATAILIEU" ColumnName="MATAILIEU" />
+          <ScalarProperty Name="MAMUA" ColumnName="MAMUA" />
+          <ScalarProperty Name="SOLUONG" ColumnName="SOLUONG" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="CHITIETDATTRUOC">
+      <EntityTypeMapping TypeName="QUANLYTHUVIENModel.CHITIETDATTRUOC">
+        <MappingFragment StoreEntitySet="CHITIETDATTRUOC">
+          <ScalarProperty Name="MAMUON" ColumnName="MAMUON" />
+          <ScalarProperty Name="MATAILIEU" ColumnName="MATAILIEU" />
+          <ScalarProperty Name="PHIMUON" ColumnName="PHIMUON" />
+          <ScalarProperty Name="SOLUONG" ColumnName="SOLUONG" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="CHITIETPHIEUMUON">
+      <EntityTypeMapping TypeName="QUANLYTHUVIENModel.CHITIETPHIEUMUON">
+        <MappingFragment StoreEntitySet="CHITIETPHIEUMUON">
+          <ScalarProperty Name="MAPHIEUMUON" ColumnName="MAPHIEUMUON" />
+          <ScalarProperty Name="MATAILIEU" ColumnName="MATAILIEU" />
+          <ScalarProperty Name="PHIMUON" ColumnName="PHIMUON" />
+          <ScalarProperty Name="SOLUONG" ColumnName="SOLUONG" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="DATMUONTRUOC">
+      <EntityTypeMapping TypeName="QUANLYTHUVIENModel.DATMUONTRUOC">
+        <MappingFragment StoreEntitySet="DATMUONTRUOC">
+          <ScalarProperty Name="MAMUON" ColumnName="MAMUON" />
+          <ScalarProperty Name="NGAYDAT" ColumnName="NGAYDAT" />
+          <ScalarProperty Name="TRANGTHAI" ColumnName="TRANGTHAI" />
+          <ScalarProperty Name="HANLAYSACH" ColumnName="HANLAYSACH" />
+          <ScalarProperty Name="MASOTHE" ColumnName="MASOTHE" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="DATPHONG">
+      <EntityTypeMapping TypeName="QUANLYTHUVIENModel.DATPHONG">
+        <MappingFragment StoreEntitySet="DATPHONG">
+          <ScalarProperty Name="MASOTHE" ColumnName="MASOTHE" />
+          <ScalarProperty Name="MADATPHONG" ColumnName="MADATPHONG" />
+          <ScalarProperty Name="NGAYDAT" ColumnName="NGAYDAT" />
+          <ScalarProperty Name="THOIGIANBATDAU" ColumnName="THOIGIANBATDAU" />
+          <ScalarProperty Name="THOIGIANKETTHUC" ColumnName="THOIGIANKETTHUC" />
+          <ScalarProperty Name="TRANGTHAI" ColumnName="TRANGTHAI" />
+          <ScalarProperty Name="YEUCAU" ColumnName="YEUCAU" />
+          <ScalarProperty Name="MAPHONG" ColumnName="MAPHONG" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="DOCGIA">
+      <EntityTypeMapping TypeName="QUANLYTHUVIENModel.DOCGIA">
+        <MappingFragment StoreEntitySet="DOCGIA">
+          <ScalarProperty Name="MATHANHVIEN" ColumnName="MATHANHVIEN" />
+          <ScalarProperty Name="TENTV" ColumnName="TENTV" />
+          <ScalarProperty Name="NGSINH" ColumnName="NGSINH" />
+          <ScalarProperty Name="GIOITINH" ColumnName="GIOITINH" />
+          <ScalarProperty Name="NGHENGHIEP" ColumnName="NGHENGHIEP" />
+          <ScalarProperty Name="SODIENTHOAI" ColumnName="SODIENTHOAI" />
+          <ScalarProperty Name="TAIKHOAN" ColumnName="TAIKHOAN" />
+          <ScalarProperty Name="MATKHAU" ColumnName="MATKHAU" />
+          <ScalarProperty Name="VAITRO" ColumnName="VAITRO" />
+          <ScalarProperty Name="DIACHI" ColumnName="DIACHI" />
+          <ScalarProperty Name="TENTRUONG" ColumnName="TENTRUONG" />
+          <ScalarProperty Name="KHOAHOC" ColumnName="KHOAHOC" />
+          <ScalarProperty Name="EMAIL" ColumnName="EMAIL" />
+          <ScalarProperty Name="GHICHU" ColumnName="GHICHU" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="GIAHANTAILIEU">
+      <EntityTypeMapping TypeName="QUANLYTHUVIENModel.GIAHANTAILIEU">
+        <MappingFragment StoreEntitySet="GIAHANTAILIEU">
+          <ScalarProperty Name="MAGIAHAN" ColumnName="MAGIAHAN" />
+          <ScalarProperty Name="NGAYGIAHAN" ColumnName="NGAYGIAHAN" />
+          <ScalarProperty Name="HANMOI" ColumnName="HANMOI" />
+          <ScalarProperty Name="TRANGTHAI" ColumnName="TRANGTHAI" />
+          <ScalarProperty Name="MAPHIEUMUON" ColumnName="MAPHIEUMUON" />
+          <ScalarProperty Name="YEUCAU" ColumnName="YEUCAU" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="MUATAILIEUMOI">
+      <EntityTypeMapping TypeName="QUANLYTHUVIENModel.MUATAILIEUMOI">
+        <MappingFragment StoreEntitySet="MUATAILIEUMOI">
+          <ScalarProperty Name="MAMUA" ColumnName="MAMUA" />
+          <ScalarProperty Name="MANV" ColumnName="MANV" />
+          <ScalarProperty Name="NGAYMUA" ColumnName="NGAYMUA" />
+          <ScalarProperty Name="NHAXUATBAN" ColumnName="NHAXUATBAN" />
+          <ScalarProperty Name="TRANGTHAI" ColumnName="TRANGTHAI" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="NHANVIEN">
+      <EntityTypeMapping TypeName="QUANLYTHUVIENModel.NHANVIEN">
+        <MappingFragment StoreEntitySet="NHANVIEN">
+          <ScalarProperty Name="MANV" ColumnName="MANV" />
+          <ScalarProperty Name="NQL_NV" ColumnName="NQL_NV" />
+          <ScalarProperty Name="TENNV" ColumnName="TENNV" />
+          <ScalarProperty Name="NGSINH" ColumnName="NGSINH" />
+          <ScalarProperty Name="GIOITINH" ColumnName="GIOITINH" />
+          <ScalarProperty Name="EMAIL" ColumnName="EMAIL" />
+          <ScalarProperty Name="SODIENTHOAI" ColumnName="SODIENTHOAI" />
+          <ScalarProperty Name="VAITRO" ColumnName="VAITRO" />
+          <ScalarProperty Name="DIACHI" ColumnName="DIACHI" />
+          <ScalarProperty Name="TAIKHOAN" ColumnName="TAIKHOAN" />
+          <ScalarProperty Name="MATKHAU" ColumnName="MATKHAU" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="PHIEUMUON">
+      <EntityTypeMapping TypeName="QUANLYTHUVIENModel.PHIEUMUON">
+        <MappingFragment StoreEntitySet="PHIEUMUON">
+          <ScalarProperty Name="MAPHIEUMUON" ColumnName="MAPHIEUMUON" />
+          <ScalarProperty Name="MANV" ColumnName="MANV" />
+          <ScalarProperty Name="MASOTHE" ColumnName="MASOTHE" />
+          <ScalarProperty Name="NGAYMUON" ColumnName="NGAYMUON" />
+          <ScalarProperty Name="NGAYTRA" ColumnName="NGAYTRA" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="PHIEUPHAT">
+      <EntityTypeMapping TypeName="QUANLYTHUVIENModel.PHIEUPHAT">
+        <MappingFragment StoreEntitySet="PHIEUPHAT">
+          <ScalarProperty Name="MAPHIEUPHAT" ColumnName="MAPHIEUPHAT" />
+          <ScalarProperty Name="MANV" ColumnName="MANV" />
+          <ScalarProperty Name="MAPHIEUMUON" ColumnName="MAPHIEUMUON" />
+          <ScalarProperty Name="PHIPHAT" ColumnName="PHIPHAT" />
+          <ScalarProperty Name="LYDOPHAT" ColumnName="LYDOPHAT" />
+          <ScalarProperty Name="SACHTHAYTHE" ColumnName="SACHTHAYTHE" />
+          <ScalarProperty Name="TINHTRANGTAILIEU" ColumnName="TINHTRANGTAILIEU" />
+          <ScalarProperty Name="LYDO" ColumnName="LYDO" />
+          <ScalarProperty Name="NGTAO" ColumnName="NGTAO" />
+          <ScalarProperty Name="NGUOILAP" ColumnName="NGUOILAP" />
+          <ScalarProperty Name="SOLAN" ColumnName="SOLAN" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="PHONGHOC">
+      <EntityTypeMapping TypeName="QUANLYTHUVIENModel.PHONGHOC">
+        <MappingFragment StoreEntitySet="PHONGHOC">
+          <ScalarProperty Name="MAPHONG" ColumnName="MAPHONG" />
+          <ScalarProperty Name="TENPHONG" ColumnName="TENPHONG" />
+          <ScalarProperty Name="SUCCHUA" ColumnName="SUCCHUA" />
+          <ScalarProperty Name="TRANGBI" ColumnName="TRANGBI" />
+          <ScalarProperty Name="TRANGTHAI" ColumnName="TRANGTHAI" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="QUANLYTAILIEU">
+      <EntityTypeMapping TypeName="QUANLYTHUVIENModel.QUANLYTAILIEU">
+        <MappingFragment StoreEntitySet="QUANLYTAILIEU">
+          <ScalarProperty Name="MANV" ColumnName="MANV" />
+          <ScalarProperty Name="MATAILIEU" ColumnName="MATAILIEU" />
+          <ScalarProperty Name="CHIPHI" ColumnName="CHIPHI" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="sysdiagrams">
+      <EntityTypeMapping TypeName="QUANLYTHUVIENModel.sysdiagrams">
+        <MappingFragment StoreEntitySet="sysdiagrams">
+          <ScalarProperty Name="name" ColumnName="name" />
+          <ScalarProperty Name="principal_id" ColumnName="principal_id" />
+          <ScalarProperty Name="diagram_id" ColumnName="diagram_id" />
+          <ScalarProperty Name="version" ColumnName="version" />
+          <ScalarProperty Name="definition" ColumnName="definition" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="TAILIEU">
+      <EntityTypeMapping TypeName="QUANLYTHUVIENModel.TAILIEU">
+        <MappingFragment StoreEntitySet="TAILIEU">
+          <ScalarProperty Name="MATAILIEU" ColumnName="MATAILIEU" />
+          <ScalarProperty Name="TENSACH" ColumnName="TENSACH" />
+          <ScalarProperty Name="NGONNGU" ColumnName="NGONNGU" />
+          <ScalarProperty Name="TINHTRANG" ColumnName="TINHTRANG" />
+          <ScalarProperty Name="PHIMUON" ColumnName="PHIMUON" />
+          <ScalarProperty Name="THELOAI" ColumnName="THELOAI" />
+          <ScalarProperty Name="TENTACGIA" ColumnName="TENTACGIA" />
+          <ScalarProperty Name="NXB" ColumnName="NXB" />
+          <ScalarProperty Name="SOLUONG" ColumnName="SOLUONG" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="THANHLYTAILIEU">
+      <EntityTypeMapping TypeName="QUANLYTHUVIENModel.THANHLYTAILIEU">
+        <MappingFragment StoreEntitySet="THANHLYTAILIEU">
+          <ScalarProperty Name="MAHOADON" ColumnName="MAHOADON" />
+          <ScalarProperty Name="MANV" ColumnName="MANV" />
+          <ScalarProperty Name="NGAYTHANHLY" ColumnName="NGAYTHANHLY" />
+          <ScalarProperty Name="TRANGTHAI" ColumnName="TRANGTHAI" />
+          <ScalarProperty Name="GHICHU" ColumnName="GHICHU" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="THEBANDOC">
+      <EntityTypeMapping TypeName="QUANLYTHUVIENModel.THEBANDOC">
+        <MappingFragment StoreEntitySet="THEBANDOC">
+          <ScalarProperty Name="MASOTHE" ColumnName="MASOTHE" />
+          <ScalarProperty Name="MATHANHVIEN" ColumnName="MATHANHVIEN" />
+          <ScalarProperty Name="TINHTRANGTHE" ColumnName="TINHTRANGTHE" />
+          <ScalarProperty Name="HANSUDUNG" ColumnName="HANSUDUNG" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <AssociationSetMapping Name="NHANPHONG" TypeName="QUANLYTHUVIENModel.NHANPHONG" StoreEntitySet="NHANPHONG">
+      <EndProperty Name="DATPHONG">
+        <ScalarProperty Name="MADATPHONG" ColumnName="MADATPHONG" />
+      </EndProperty>
+      <EndProperty Name="PHONGHOC">
+        <ScalarProperty Name="MAPHONG" ColumnName="MAPHONG" />
+      </EndProperty>
+    </AssociationSetMapping>
+    <AssociationSetMapping Name="XULYGIAHAN" TypeName="QUANLYTHUVIENModel.XULYGIAHAN" StoreEntitySet="XULYGIAHAN">
+      <EndProperty Name="GIAHANTAILIEU">
+        <ScalarProperty Name="MAGIAHAN" ColumnName="MAGIAHAN" />
+      </EndProperty>
+      <EndProperty Name="PHIEUMUON">
+        <ScalarProperty Name="MAPHIEUMUON" ColumnName="MAPHIEUMUON" />
+      </EndProperty>
+    </AssociationSetMapping>
+  </EntityContainerMapping>
+</Mapping>
